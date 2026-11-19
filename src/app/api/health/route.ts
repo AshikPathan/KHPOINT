@@ -1,0 +1,45 @@
+import mongoose from "mongoose";
+import { NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
+
+// সেটআপ যাচাই: কোন সেটিং বসানো আছে আর ডাটাবেসে যুক্ত হচ্ছে কি না (গোপন মান দেখায় না)
+export async function GET() {
+  const has = (k: string) => Boolean(process.env[k]?.trim());
+  const env = {
+    MONGODB_URI: has("MONGODB_URI") ? "আছে" : "নেই ❌",
+    JWT_SECRET: !has("JWT_SECRET") ? "নেই ❌" : (process.env.JWT_SECRET!.length < 32 ? "আছে, কিন্তু ৩২ অক্ষরের কম ❌" : "আছে"),
+    SETUP_KEY: has("SETUP_KEY") ? "আছে" : "নেই ❌",
+    CLOUDINARY: ["CLOUDINARY_CLOUD_NAME", "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET"].every(has) ? "আছে" : "অসম্পূর্ণ ❌",
+    EMAIL_SMTP: ["SMTP_HOST", "SMTP_USER", "SMTP_PASS"].every(has) ? "আছে" : "নেই (ইমেইল যাবে না)",
+  };
+
+  let database = "পরীক্ষা হয়নি";
+  let hint = "";
+  const uri = process.env.MONGODB_URI?.trim();
+  if (uri) {
+    if (!uri.startsWith("mongodb")) {
+      database = "ভুল ❌";
+      hint = "MONGODB_URI অবশ্যই mongodb+srv:// দিয়ে শুরু হতে হবে";
+    } else if (uri.includes("<") || uri.includes(">")) {
+      database = "ভুল ❌";
+      hint = "লিংকে এখনও < > চিহ্ন আছে — <password> এর জায়গায় আসল পাসওয়ার্ড বসান, বন্ধনী ছাড়া";
+    } else {
+      try {
+        const conn = await mongoose.createConnection(uri, { serverSelectionTimeoutMS: 8000 }).asPromise();
+        await conn.db?.admin().ping();
+        await conn.close();
+        database = "যুক্ত হয়েছে ✅";
+      } catch (e) {
+        const msg = String((e as Error)?.message ?? e);
+        database = "যুক্ত হতে পারছে না ❌";
+        if (/auth|authentication/i.test(msg)) hint = "ইউজারনেম বা পাসওয়ার্ড ভুল — Atlas-এর Database Access-এ ইউজার khpoint-এর পাসওয়ার্ড নতুন করে বানিয়ে লিংকে বসান";
+        else if (/whitelist|IP|ServerSelection|timed out|ETIMEOUT/i.test(msg)) hint = "Atlas-এর Network Access-এ 0.0.0.0/0 যোগ করা নেই বা চালু হয়নি";
+        else if (/ENOTFOUND|querySrv|ENODATA/i.test(msg)) hint = "লিংকের ক্লাস্টারের ঠিকানা (…mongodb.net) ভুল — Atlas-এর Connect → Drivers থেকে আবার কপি করুন";
+        else if (/URI|parse|Invalid scheme|malformed/i.test(msg)) hint = "লিংকের গঠন ভুল — পাসওয়ার্ডে @ : / ? # এর মতো চিহ্ন থাকলে শুধু অক্ষর-সংখ্যার পাসওয়ার্ড দিন";
+        else hint = msg.replace(/mongodb(\+srv)?:\/\/[^\s]+/g, "[লিংক লুকানো]").slice(0, 300);
+      }
+    }
+  }
+  return NextResponse.json({ database, hint: hint || undefined, env }, { headers: { "Cache-Control": "no-store" } });
+}
