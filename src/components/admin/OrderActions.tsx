@@ -5,7 +5,7 @@ import { Pencil, Truck } from "lucide-react";
 import { api } from "./api";
 import { Field, Modal, Spinner } from "./ui";
 import { useToast } from "@/components/Toast";
-import { BD_DISTRICTS, ORDER_STATUS, VOID_STATUSES, taka } from "@/lib/format";
+import { ORDER_STATUS, VOID_STATUSES, taka } from "@/lib/format";
 
 type Customer = { name: string; phone: string; email?: string; address: string; city?: string; note?: string };
 
@@ -86,7 +86,7 @@ export function OrderActions(p: Props) {
 
       <section className="card p-5">
         <h2 className="mb-1 font-semibold">অর্ডারের তথ্য</h2>
-        <p className="mb-3 text-xs text-gray-500">গ্রাহকের নাম, মোবাইল, ঠিকানা, জেলা, ডেলিভারি চার্জ বা ছাড় ভুল থাকলে ঠিক করুন</p>
+        <p className="mb-3 text-xs text-gray-500">গ্রাহকের নাম, মোবাইল, জেলা, থানা, ডেলিভারি চার্জ বা ছাড় ভুল থাকলে ঠিক করুন</p>
         <button
           className="btn-outline w-full"
           onClick={() => setEdit({ customer: { ...p.customer, email: p.customer.email ?? "", city: p.customer.city ?? "", note: p.customer.note ?? "" }, deliveryZone: p.deliveryZone, deliveryCharge: p.deliveryCharge, discount: p.discount })}
@@ -146,10 +146,9 @@ export function OrderActions(p: Props) {
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="গ্রাহকের নাম *"><input className="input" required value={edit.customer.name} onChange={(e) => setEdit({ ...edit, customer: { ...edit.customer, name: e.target.value } })} /></Field>
               <Field label="মোবাইল নম্বর *"><input className="input" required value={edit.customer.phone} onChange={(e) => setEdit({ ...edit, customer: { ...edit.customer, phone: e.target.value } })} /></Field>
-              <Field label="পূর্ণ ঠিকানা *" className="sm:col-span-2"><textarea className="input" rows={2} required value={edit.customer.address} onChange={(e) => setEdit({ ...edit, customer: { ...edit.customer, address: e.target.value } })} /></Field>
-              <Field label="জেলা/শহর">
-                <input className="input" list="admin-districts" value={edit.customer.city} onChange={(e) => setEdit({ ...edit, customer: { ...edit.customer, city: e.target.value } })} />
-                <datalist id="admin-districts">{BD_DISTRICTS.map((d) => <option key={d} value={d} />)}</datalist>
+              <Field label="বিভাগ/জেলা *" className="sm:col-span-2"><textarea className="input" rows={2} required value={edit.customer.address} onChange={(e) => setEdit({ ...edit, customer: { ...edit.customer, address: e.target.value } })} /></Field>
+              <Field label="থানা/ নিজ শহর">
+                <input className="input" value={edit.customer.city} onChange={(e) => setEdit({ ...edit, customer: { ...edit.customer, city: e.target.value } })} />
               </Field>
               <Field label="ইমেইল"><input className="input" type="email" value={edit.customer.email} onChange={(e) => setEdit({ ...edit, customer: { ...edit.customer, email: e.target.value } })} /></Field>
               <Field label="গ্রাহকের নির্দেশনা" className="sm:col-span-2"><input className="input" value={edit.customer.note} onChange={(e) => setEdit({ ...edit, customer: { ...edit.customer, note: e.target.value } })} /></Field>

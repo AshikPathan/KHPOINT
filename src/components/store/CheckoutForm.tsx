@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
 import type { SiteSettings } from "@/lib/settings-types";
 import { cartTotal, useCart } from "@/lib/cart";
-import { BD_DISTRICTS, bn, img, taka } from "@/lib/format";
+import { bn, img, taka } from "@/lib/format";
 
 type Props = { delivery: SiteSettings["delivery"]; payment: SiteSettings["payment"] };
 
@@ -21,7 +21,7 @@ export function CheckoutForm({ delivery, payment }: Props) {
     payment.nagad.enabled && { id: "nagad", label: "নগদ", info: `${payment.nagad.number} (${payment.nagad.type}) নম্বরে সেন্ড মানি করুন` },
   ].filter(Boolean) as { id: "cod" | "bkash" | "nagad"; label: string; info: string }[];
 
-  const [f, setF] = useState({ name: "", phone: "", email: "", address: "", city: "", note: "", paymentNumber: "", transactionId: "" });
+  const [f, setF] = useState({ name: "", phone: "", address: "", city: "", note: "", paymentNumber: "", transactionId: "" });
   const [zone, setZone] = useState<"inside" | "outside">("inside");
   const [method, setMethod] = useState<"cod" | "bkash" | "nagad">(methods[0]?.id ?? "cod");
   const [coupon, setCoupon] = useState("");
@@ -98,9 +98,8 @@ export function CheckoutForm({ delivery, payment }: Props) {
           <div className="grid gap-4 sm:grid-cols-2">
             <div><label className="label">আপনার নাম *</label><input className="input" required value={f.name} onChange={set("name")} /></div>
             <div><label className="label">মোবাইল নম্বর *</label><input className="input" required inputMode="tel" placeholder="01XXXXXXXXX" value={f.phone} onChange={set("phone")} /></div>
-            <div className="sm:col-span-2"><label className="label">পূর্ণ ঠিকানা *</label><textarea className="input" rows={2} required placeholder="বাসা/রোড, এলাকা, থানা" value={f.address} onChange={set("address")} /></div>
-            <div><label className="label">জেলা/শহর *</label><input className="input" required list="bd-districts" placeholder="যেমন ঢাকা" value={f.city} onChange={set("city")} /><datalist id="bd-districts">{BD_DISTRICTS.map((d) => <option key={d} value={d} />)}</datalist></div>
-            <div><label className="label">ইমেইল (ঐচ্ছিক)</label><input className="input" type="email" value={f.email} onChange={set("email")} /></div>
+            <div className="sm:col-span-2"><label className="label">বিভাগ/জেলা লিখুন *</label><textarea className="input" rows={2} required value={f.address} onChange={set("address")} /></div>
+            <div className="sm:col-span-2"><label className="label">থানা/ নিজ শহর লিখুন *</label><input className="input" required value={f.city} onChange={set("city")} /></div>
             <div className="sm:col-span-2"><label className="label">বিশেষ নির্দেশনা (ঐচ্ছিক)</label><input className="input" value={f.note} onChange={set("note")} /></div>
           </div>
         </section>
