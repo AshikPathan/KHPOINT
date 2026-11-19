@@ -63,8 +63,8 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
               {o.customer.email && <p className="mt-1 text-gray-600">{o.customer.email}</p>}
               <div className="mt-3 rounded-lg bg-cream p-3">
                 <p className="text-xs font-semibold text-gray-500">ডেলিভারির ঠিকানা</p>
-                <p className="mt-1 text-gray-800">{o.customer.address}</p>
-                <p className="mt-1 font-semibold text-gray-900">জেলা/শহর: {o.customer.city || <span className="font-normal text-red-600">দেওয়া হয়নি — এডিট করে বসান</span>}</p>
+                <p className="mt-1 text-gray-900"><span className="text-gray-500">বিভাগ/জেলা:</span> <b>{o.customer.address}</b></p>
+                <p className="mt-1 text-gray-900"><span className="text-gray-500">থানা/শহর:</span> <b>{o.customer.city || <span className="font-normal text-red-600">দেওয়া হয়নি — এডিট করে বসান</span>}</b></p>
               </div>
               {o.customer.note && <p className="mt-3 rounded-lg bg-amber-50 p-2.5 text-amber-900">নির্দেশনা: {o.customer.note}</p>}
               <p className="mt-3 text-xs text-gray-500">এই নম্বর থেকে আগের অর্ডার: {bn(prevOrders)}টি</p>

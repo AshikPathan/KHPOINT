@@ -21,7 +21,7 @@ const schema = z.object({
       name: z.string().trim().min(1, "গ্রাহকের নাম দিন").max(100),
       phone: z.string().trim().min(6, "মোবাইল নম্বর দিন").max(20),
       email: z.string().trim().max(120).optional().default(""),
-      address: z.string().trim().min(3, "ঠিকানা দিন").max(500),
+      address: z.string().trim().min(2, "বিভাগ/জেলা দিন").max(500),
       city: z.string().trim().max(100).optional().default(""),
       note: z.string().trim().max(500).optional().default(""),
     })

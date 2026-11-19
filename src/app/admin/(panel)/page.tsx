@@ -84,7 +84,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                   {recent.map((o) => (
                     <tr key={String(o._id)} className="hover:bg-gray-50">
                       <td className="px-5 py-3"><Link href={`/admin/orders/${o._id}`} className="font-semibold text-brand">#{o.orderNumber}</Link></td>
-                      <td className="px-5 py-3">{o.customer?.name}<p className="text-xs text-gray-500">{o.customer?.phone}{o.customer?.city && ` · ${o.customer.city}`}</p></td>
+                      <td className="px-5 py-3">{o.customer?.name}<p className="text-xs text-gray-500">{o.customer?.phone}{o.customer?.address && ` · ${o.customer.address}`}</p></td>
                       <td className="px-5 py-3 text-gray-500">{bnDate(o.createdAt, true)}</td>
                       <td className="px-5 py-3 font-semibold">{taka(o.total)}</td>
                       <td className="px-5 py-3"><OrderStatusBadge status={o.status} /></td>

@@ -102,8 +102,8 @@ export const checkoutSchema = z.object({
     .transform((s) => s.replace(/[\s-]/g, "").replace(/^\+?88/, ""))
     .pipe(z.string().regex(/^01[3-9]\d{8}$/, "সঠিক মোবাইল নম্বর দিন (যেমন 01XXXXXXXXX)")),
   email: z.string().trim().email("সঠিক ইমেইল দিন").optional().or(z.literal("")),
-  address: str(500).min(5, "পূর্ণ ঠিকানা দিন"),
-  city: str(100).min(2, "জেলা/শহর দিন"),
+  address: str(500).min(2, "বিভাগ/জেলা লিখুন"),
+  city: str(100).min(2, "থানা/ নিজ শহর লিখুন"),
   note: optStr(500),
   deliveryZone: z.enum(["inside", "outside"]),
   paymentMethod: z.enum(["cod", "bkash", "nagad"]),

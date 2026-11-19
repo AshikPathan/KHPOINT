@@ -57,7 +57,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: SP })
       </div>
       <form className="card mb-4 grid gap-3 p-4 sm:grid-cols-[1fr_auto_auto_auto]">
         {sp.status && <input type="hidden" name="status" value={sp.status} />}
-        <input name="q" defaultValue={sp.q} className="input" placeholder="অর্ডার নম্বর, নাম, মোবাইল বা জেলা দিয়ে খুঁজুন" />
+        <input name="q" defaultValue={sp.q} className="input" placeholder="অর্ডার নম্বর, নাম, মোবাইল, জেলা বা থানা দিয়ে খুঁজুন" />
         <input name="from" type="date" defaultValue={sp.from} className="input" aria-label="শুরুর তারিখ" />
         <input name="to" type="date" defaultValue={sp.to} className="input" aria-label="শেষ তারিখ" />
         <button className="btn-primary">খুঁজুন</button>
@@ -83,8 +83,8 @@ export default async function OrdersPage({ searchParams }: { searchParams: SP })
                   </td>
                   <td className="px-4 py-3">{o.customer?.name}<a href={`tel:${o.customer?.phone}`} className="block text-xs text-brand">{o.customer?.phone}</a></td>
                   <td className="max-w-[260px] px-4 py-3">
-                    <p className="font-semibold text-gray-900">{o.customer?.city || <span className="font-normal text-red-600">জেলা নেই</span>}</p>
-                    <p className="line-clamp-2 text-xs text-gray-600">{o.customer?.address}</p>
+                    <p className="font-semibold text-gray-900">{o.customer?.address}</p>
+                    <p className="line-clamp-2 text-xs text-gray-600">থানা/শহর: {o.customer?.city || <span className="text-red-600">নেই</span>}</p>
                   </td>
                   <td className="px-4 py-3 text-gray-600">{bnDate(o.createdAt, true)}</td>
                   <td className="px-4 py-3 font-semibold">{taka(o.total)}</td>
