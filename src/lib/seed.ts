@@ -4,7 +4,7 @@ import { Page } from "@/models/Page";
 import { Setting } from "@/models/Setting";
 import { DEFAULT_SETTINGS } from "./settings-types";
 
-const DEMO_CATEGORIES = [
+export const DEMO_CATEGORIES = [
   { name: "ইলেকট্রনিক্স", slug: "electronics", icon: "Monitor", bgColor: "#E3EEF6" },
   { name: "ফ্যাশন", slug: "fashion", icon: "Shirt", bgColor: "#FBE7E1" },
   { name: "ঘর ও জীবনযাপন", slug: "home-living", icon: "House", bgColor: "#FBEBDD" },

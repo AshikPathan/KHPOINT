@@ -12,5 +12,7 @@ export function prepareProduct(d: z.infer<typeof productSchema>) {
     category: d.category && isObjectId(d.category) ? d.category : null,
     sizes: d.sizes.filter(Boolean),
     colors: d.colors.filter(Boolean),
+    benefits: d.benefits.filter(Boolean),
+    specs: d.specs.filter((s) => s.label && s.value),
   };
 }

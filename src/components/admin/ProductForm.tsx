@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Save, Trash } from "lucide-react";
+import { Plus, Save, Trash } from "lucide-react";
 import { api } from "./api";
 import { Field, MultiImageUpload, Spinner, StringList, Toggle } from "./ui";
 import { useToast } from "@/components/Toast";
@@ -9,7 +9,8 @@ import type { ProductT } from "@/lib/types";
 import { discountPercent, bn } from "@/lib/format";
 
 type Form = {
-  name: string; slug: string; shortDescription: string; description: string;
+  name: string; slug: string; headline: string; shortDescription: string; description: string;
+  benefits: string[]; specs: { label: string; value: string }[];
   price: number | ""; salePrice: number | ""; images: { url: string; publicId?: string; alt?: string }[];
   category: string; sku: string; stock: number | ""; sizes: string[]; colors: string[];
   isActive: boolean; isFeatured: boolean; seo: { title: string; description: string; keywords: string };
@@ -22,6 +23,9 @@ export function ProductForm({ product, categories }: { product?: ProductT; categ
   const [f, setF] = useState<Form>({
     name: product?.name ?? "",
     slug: product?.slug ?? "",
+    headline: product?.headline ?? "",
+    benefits: product?.benefits ?? [],
+    specs: product?.specs ?? [],
     shortDescription: product?.shortDescription ?? "",
     description: product?.description ?? "",
     price: product?.price ?? "",
@@ -79,9 +83,31 @@ export function ProductForm({ product, categories }: { product?: ProductT; categ
       <div className="space-y-6">
         <section className="card space-y-4 p-5">
           <h2 className="font-semibold">মূল তথ্য</h2>
-          <Field label="পণ্যের নাম *"><input className="input" required value={f.name} onChange={(e) => set("name", e.target.value)} /></Field>
+          <Field label="পণ্যের নাম (টাইটেল) *"><input className="input" required value={f.name} onChange={(e) => set("name", e.target.value)} /></Field>
+          <Field label="হেডলাইন" hint="নামের নিচে বড় করে দেখাবে — পণ্যের মূল আকর্ষণ এক লাইনে, যেমন: সারাদিনের চার্জে নিরবচ্ছিন্ন গান"><input className="input" value={f.headline} onChange={(e) => set("headline", e.target.value)} /></Field>
           <Field label="ছোট বিবরণ" hint="পণ্যের নামের নিচে দেখাবে"><textarea className="input" rows={2} value={f.shortDescription} onChange={(e) => set("shortDescription", e.target.value)} /></Field>
           <Field label="বিস্তারিত বিবরণ"><textarea className="input" rows={8} value={f.description} onChange={(e) => set("description", e.target.value)} /></Field>
+        </section>
+
+        <section className="card p-5">
+          <h2 className="mb-1 font-semibold">উপকারিতা / মূল সুবিধা</h2>
+          <p className="mb-3 text-xs text-gray-500">প্রতিটা লাইনে একটা সুবিধা লিখুন। পণ্যের পেজে টিক চিহ্নসহ দেখাবে।</p>
+          <StringList value={f.benefits} onChange={(v) => set("benefits", v)} placeholder="যেমন: ৩০ ঘণ্টা ব্যাটারি ব্যাকআপ" />
+        </section>
+
+        <section className="card p-5">
+          <h2 className="mb-1 font-semibold">স্পেসিফিকেশন</h2>
+          <p className="mb-3 text-xs text-gray-500">পণ্যের তথ্য টেবিল আকারে দেখাবে, যেমন: উপাদান — ১০০% কটন</p>
+          <div className="space-y-2">
+            {f.specs.map((sp, i) => (
+              <div key={i} className="grid grid-cols-[1fr_1.6fr_auto] gap-2">
+                <input className="input" placeholder="বিষয় (যেমন উপাদান)" value={sp.label} onChange={(e) => set("specs", f.specs.map((x, k) => (k === i ? { ...x, label: e.target.value } : x)))} />
+                <input className="input" placeholder="তথ্য (যেমন ১০০% কটন)" value={sp.value} onChange={(e) => set("specs", f.specs.map((x, k) => (k === i ? { ...x, value: e.target.value } : x)))} />
+                <button type="button" className="btn-outline px-3" onClick={() => set("specs", f.specs.filter((_, k) => k !== i))} aria-label="সরান"><Trash className="h-4 w-4" /></button>
+              </div>
+            ))}
+            <button type="button" className="btn-outline" onClick={() => set("specs", [...f.specs, { label: "", value: "" }])}><Plus className="h-4 w-4" /> যোগ করুন</button>
+          </div>
         </section>
 
         <section className="card p-5">

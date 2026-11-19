@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<radialGradient id="bg" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#fdf9f0"/><stop offset="1" stop-color="#F3EFE6"/></radialGradient></defs>
+<rect width="600" height="600" fill="url(#bg)"/><ellipse cx="300" cy="520" rx="170" ry="18" fill="#000" opacity=".08"/>
+    <rect x="270" y="120" width="60" height="50" rx="8" fill="#C9A227"/><rect x="285" y="165" width="30" height="35" fill="#B48A1E"/>
+    <rect x="190" y="200" width="220" height="290" rx="40" fill="#D9A6B8" opacity=".9"/>
+    <rect x="210" y="220" width="40" height="240" rx="20" fill="#fff" opacity=".3"/>
+    <rect x="245" y="300" width="110" height="80" rx="8" fill="#fff" opacity=".85"/>
+    <text x="300" y="350" text-anchor="middle" font-family="Georgia" font-size="28" fill="#333">KH</text></svg>
