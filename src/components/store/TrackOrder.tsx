@@ -13,7 +13,7 @@ type Result = {
   courier: { name: string; trackingId?: string } | null;
 };
 
-const STEPS = ["pending", "confirmed", "shipped", "delivered"];
+const STEPS = ["pending", "confirmed", "processing", "shipped", "delivered"];
 
 export function TrackOrder() {
   const [orderNumber, setOrderNumber] = useState("");
@@ -56,7 +56,7 @@ export function TrackOrder() {
               <span className={`rounded-full px-3 py-1 text-xs font-semibold ${ORDER_STATUS[res.status]?.color}`}>{ORDER_STATUS[res.status]?.label}</span>
             </div>
             <p className="text-sm text-gray-500">{bnDate(res.createdAt, true)}</p>
-            {res.status !== "cancelled" && (
+            {STEPS.includes(res.status) && (
               <div className="mt-6 flex items-center">
                 {STEPS.map((s, i) => (
                   <div key={s} className="flex flex-1 items-center last:flex-none">
@@ -64,7 +64,7 @@ export function TrackOrder() {
                       <span className={`flex h-8 w-8 items-center justify-center rounded-full ${i <= stepIndex ? "bg-brand text-white" : "bg-gray-200 text-gray-500"}`}>
                         {i <= stepIndex ? <Check className="h-4 w-4" /> : bn(i + 1)}
                       </span>
-                      <span className="mt-1 text-xs">{ORDER_STATUS[s].label}</span>
+                      <span className="mt-1 text-center text-[11px] sm:text-xs">{ORDER_STATUS[s].label}</span>
                     </div>
                     {i < STEPS.length - 1 && <div className={`mx-1 mb-5 h-0.5 flex-1 ${i < stepIndex ? "bg-brand" : "bg-gray-200"}`} />}
                   </div>

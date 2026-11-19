@@ -25,7 +25,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: SP
         email: { $first: "$customer.email" },
         address: { $first: "$customer.address" },
         orders: { $sum: 1 },
-        spent: { $sum: { $cond: [{ $ne: ["$status", "cancelled"] }, "$total", 0] } },
+        spent: { $sum: { $cond: [{ $in: ["$status", ["cancelled", "returned"]] }, 0, "$total"] } },
         last: { $first: "$createdAt" },
       },
     },

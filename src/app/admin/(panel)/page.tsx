@@ -33,8 +33,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     Order.countDocuments({ createdAt: { $gte: today } }),
     Order.countDocuments(),
     Order.countDocuments({ status: "pending" }),
-    Order.aggregate([{ $match: { status: { $ne: "cancelled" } } }, { $group: { _id: null, sum: { $sum: "$total" } } }]),
-    Order.aggregate([{ $match: { status: { $ne: "cancelled" }, createdAt: { $gte: today } } }, { $group: { _id: null, sum: { $sum: "$total" } } }]),
+    Order.aggregate([{ $match: { status: { $nin: ["cancelled", "returned"] } } }, { $group: { _id: null, sum: { $sum: "$total" } } }]),
+    Order.aggregate([{ $match: { status: { $nin: ["cancelled", "returned"] }, createdAt: { $gte: today } } }, { $group: { _id: null, sum: { $sum: "$total" } } }]),
     Product.find({ isActive: true, stock: { $lte: s.lowStockLimit } }).sort({ stock: 1 }).limit(8).select("name stock slug").lean(),
     Order.find().sort({ createdAt: -1 }).limit(8).lean(),
   ]);
@@ -84,7 +84,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                   {recent.map((o) => (
                     <tr key={String(o._id)} className="hover:bg-gray-50">
                       <td className="px-5 py-3"><Link href={`/admin/orders/${o._id}`} className="font-semibold text-brand">#{o.orderNumber}</Link></td>
-                      <td className="px-5 py-3">{o.customer?.name}<p className="text-xs text-gray-500">{o.customer?.phone}</p></td>
+                      <td className="px-5 py-3">{o.customer?.name}<p className="text-xs text-gray-500">{o.customer?.phone}{o.customer?.city && ` · ${o.customer.city}`}</p></td>
                       <td className="px-5 py-3 text-gray-500">{bnDate(o.createdAt, true)}</td>
                       <td className="px-5 py-3 font-semibold">{taka(o.total)}</td>
                       <td className="px-5 py-3"><OrderStatusBadge status={o.status} /></td>

@@ -61,7 +61,11 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
               <p className="font-medium">{o.customer.name}</p>
               <a href={`tel:${o.customer.phone}`} className="mt-1 flex items-center gap-1.5 text-brand"><Phone className="h-4 w-4" />{o.customer.phone}</a>
               {o.customer.email && <p className="mt-1 text-gray-600">{o.customer.email}</p>}
-              <p className="mt-3 text-gray-700">{o.customer.address}{o.customer.city && `, ${o.customer.city}`}</p>
+              <div className="mt-3 rounded-lg bg-cream p-3">
+                <p className="text-xs font-semibold text-gray-500">ডেলিভারির ঠিকানা</p>
+                <p className="mt-1 text-gray-800">{o.customer.address}</p>
+                <p className="mt-1 font-semibold text-gray-900">জেলা/শহর: {o.customer.city || <span className="font-normal text-red-600">দেওয়া হয়নি — এডিট করে বসান</span>}</p>
+              </div>
               {o.customer.note && <p className="mt-3 rounded-lg bg-amber-50 p-2.5 text-amber-900">নির্দেশনা: {o.customer.note}</p>}
               <p className="mt-3 text-xs text-gray-500">এই নম্বর থেকে আগের অর্ডার: {bn(prevOrders)}টি</p>
             </section>
@@ -96,6 +100,11 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
           courier={o.courier ?? {}}
           adminNote={o.adminNote ?? ""}
           steadfastReady={Boolean(process.env.STEADFAST_API_KEY && process.env.STEADFAST_SECRET_KEY)}
+          customer={o.customer}
+          deliveryZone={o.deliveryZone}
+          deliveryCharge={o.deliveryCharge}
+          discount={o.discount}
+          subtotal={o.subtotal}
         />
       </div>
     </div>

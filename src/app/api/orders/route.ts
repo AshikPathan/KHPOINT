@@ -77,7 +77,7 @@ export const POST = handler(async (req: Request) => {
   }
 
   const order = await Order.create({
-    orderNumber: `KH${await nextSeq("order")}`,
+    orderNumber: `KH${1000 + (await nextSeq("order"))}`,
     customer: { name: d.name, phone: d.phone, email: d.email || undefined, address: d.address, city: d.city, note: d.note },
     items,
     subtotal,

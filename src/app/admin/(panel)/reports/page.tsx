@@ -17,7 +17,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   const { range = "30" } = await searchParams;
   const r = RANGES[range] ?? RANGES["30"];
   const since = new Date(Date.now() - r.days * 86400000);
-  const valid = { createdAt: { $gte: since }, status: { $ne: "cancelled" } };
+  const valid = { createdAt: { $gte: since }, status: { $nin: ["cancelled", "returned"] } };
   const monthly = r.days > 60;
 
   const [summary, byPeriod, top, byStatus] = await Promise.all([
@@ -43,7 +43,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
 
   return (
     <div>
-      <PageHeader title="বিক্রির রিপোর্ট" subtitle="বাতিল অর্ডার বাদ দিয়ে হিসাব">
+      <PageHeader title="বিক্রির রিপোর্ট" subtitle="বাতিল ও রিটার্ন অর্ডার বাদ দিয়ে হিসাব">
         <form className="flex gap-2">
           <select name="range" defaultValue={range} className="input w-auto">
             {Object.entries(RANGES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
