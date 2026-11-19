@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<radialGradient id="bg" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#fffae6"/><stop offset="1" stop-color="#FBF0DC"/></radialGradient></defs>
+<rect width="600" height="600" fill="url(#bg)"/><ellipse cx="300" cy="520" rx="170" ry="18" fill="#000" opacity=".08"/>
+    <circle cx="210" cy="150" r="50" fill="#B98A5E"/><circle cx="390" cy="150" r="50" fill="#B98A5E"/>
+    <circle cx="210" cy="150" r="25" fill="#dfb084"/><circle cx="390" cy="150" r="25" fill="#dfb084"/>
+    <ellipse cx="300" cy="400" rx="140" ry="110" fill="#B98A5E"/><circle cx="300" cy="220" r="110" fill="#B98A5E"/>
+    <ellipse cx="300" cy="255" rx="50" ry="38" fill="#e7b88c"/><circle cx="300" cy="240" r="12" fill="#3a2a1e"/>
+    <circle cx="260" cy="200" r="11" fill="#3a2a1e"/><circle cx="340" cy="200" r="11" fill="#3a2a1e"/>
+    <ellipse cx="300" cy="410" rx="70" ry="60" fill="#dfb084"/>
+    <path d="M250 300 q50 30 100 0 l-15 30 h-70z" fill="#EF6F6C"/></svg>

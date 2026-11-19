@@ -67,6 +67,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
                       <span className="font-medium hover:text-brand">
                         {p.name}
                         {p.isFeatured && <Star className="ml-1 inline h-3.5 w-3.5 fill-amber-400 text-amber-400" />}
+                        {p.isDemo && <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">নমুনা</span>}
                       </span>
                     </Link>
                   </td>

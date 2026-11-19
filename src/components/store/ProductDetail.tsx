@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Heart, ImageOff, Minus, Plus, ShoppingCart, Truck, RotateCcw, ShieldCheck } from "lucide-react";
+import { CircleCheck, Heart, ImageOff, Minus, Plus, ShoppingCart, Truck, RotateCcw, ShieldCheck } from "lucide-react";
 import type { ProductT } from "@/lib/types";
 import { bn, discountPercent, finalPrice, img, taka } from "@/lib/format";
 import { useCart } from "@/lib/cart";
@@ -59,6 +59,7 @@ export function ProductDetail({ p }: { p: ProductT }) {
 
       <div>
         <h1 className="font-serif text-2xl font-bold leading-snug text-gray-900 md:text-3xl">{p.name}</h1>
+        {p.headline && <p className="mt-2 text-base font-medium text-brand-light md:text-lg">{p.headline}</p>}
         <div className="mt-4 flex items-center gap-3">
           <span className="text-3xl font-bold text-sale">{taka(price)}</span>
           {off > 0 && (
@@ -72,6 +73,16 @@ export function ProductDetail({ p }: { p: ProductT }) {
           {out ? "স্টক শেষ" : `স্টকে আছে (${bn(p.stock)}টি)`}
         </p>
         {p.shortDescription && <p className="mt-4 leading-relaxed text-gray-600">{p.shortDescription}</p>}
+        {(p.benefits?.length ?? 0) > 0 && (
+          <ul className="mt-4 space-y-2">
+            {p.benefits!.slice(0, 4).map((b, i) => (
+              <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
+                <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                {b}
+              </li>
+            ))}
+          </ul>
+        )}
 
         {p.sizes.length > 0 && (
           <div className="mt-6">

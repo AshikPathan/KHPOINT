@@ -7,6 +7,8 @@ import { Product } from "@/models/Product";
 import { getSettings } from "@/lib/settings";
 import { bn, bnDate, taka } from "@/lib/format";
 import { OrderStatusBadge } from "@/components/admin/OrderStatus";
+import { DemoData } from "@/components/admin/DemoData";
+import { demoCounts } from "@/lib/demo";
 
 function startOfToday() {
   // বাংলাদেশ সময় অনুযায়ী আজকের শুরু
@@ -37,6 +39,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     Order.find().sort({ createdAt: -1 }).limit(8).lean(),
   ]);
 
+  const [demo, productTotal] = await Promise.all([demoCounts(), Product.countDocuments()]);
+
   const cards = [
     { label: "আজকের অর্ডার", value: bn(todayOrders), sub: `আজকের বিক্রি ${taka(todaySalesAgg[0]?.sum ?? 0)}`, icon: ClipboardList, color: "bg-blue-50 text-blue-700" },
     { label: "মোট অর্ডার", value: bn(totalOrders), sub: "সব সময়ের", icon: ClipboardList, color: "bg-violet-50 text-violet-700" },
@@ -49,6 +53,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {denied && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">ওই অংশে ঢোকার অনুমতি আপনার নেই।</p>}
       <h1 className="text-2xl font-bold">স্বাগতম, {admin.name} 👋</h1>
       <p className="mt-1 text-sm text-gray-500">আপনার দোকানের আজকের অবস্থা</p>
+
+      {admin.role === "admin" && <DemoData products={demo.products} banners={demo.banners} total={productTotal} />}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((c) => (

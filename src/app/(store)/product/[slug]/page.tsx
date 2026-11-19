@@ -8,6 +8,7 @@ import "@/models/Category";
 import type { ProductT } from "@/lib/types";
 import { ProductDetail } from "@/components/store/ProductDetail";
 import { ProductGrid } from "@/components/store/ProductGrid";
+import { ProductTabs } from "@/components/store/ProductTabs";
 import { finalPrice, img } from "@/lib/format";
 import { siteUrl } from "@/lib/site";
 import { getSettings } from "@/lib/settings";
@@ -23,7 +24,7 @@ const getProduct = cache(async (slug: string) => {
 export async function generateMetadata({ params }: { params: P }): Promise<Metadata> {
   const p = await getProduct((await params).slug);
   if (!p) return {};
-  const desc = p.seo?.description || p.shortDescription || p.description?.slice(0, 160);
+  const desc = p.seo?.description || p.headline || p.shortDescription || p.description?.slice(0, 160);
   const images = p.images[0]?.url ? [img(p.images[0].url, 1200)] : undefined;
   return {
     title: p.seo?.title || p.name,
@@ -75,12 +76,7 @@ export default async function ProductPage({ params }: { params: P }) {
         <span className="text-gray-800">{p.name}</span>
       </nav>
       <ProductDetail p={p} />
-      {p.description && (
-        <section className="mt-6 rounded-2xl bg-white p-5 shadow-card md:p-8">
-          <h2 className="mb-3 font-serif text-xl font-bold">পণ্যের বিবরণ</h2>
-          <div className="whitespace-pre-line leading-relaxed text-gray-700">{p.description}</div>
-        </section>
-      )}
+      <ProductTabs description={p.description} benefits={p.benefits ?? []} specs={p.specs ?? []} />
       {related.length > 0 && (
         <section className="mt-8">
           <h2 className="mb-4 font-serif text-xl font-bold">একই রকম আরও পণ্য</h2>

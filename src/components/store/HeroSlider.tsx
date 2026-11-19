@@ -42,17 +42,14 @@ export function HeroSlider({ banners, s }: { banners: BannerT[]; s: SiteSettings
         style={{ backgroundColor: b.bgColor || "#EFE9DD" }}
       >
         {hasImage && (
-          <picture>
-            {b.mobileImage?.url && <source media="(max-width: 767px)" srcSet={img(b.mobileImage.url, 800)} />}
-            <img
-              src={img(b.image!.url, 1600)}
-              alt={b.title || "ব্যানার"}
-              className="absolute inset-0 h-full w-full object-cover"
-              fetchPriority={i === 0 ? "high" : "auto"}
-            />
-          </picture>
+          <img
+            src={img(b.image!.url, 1600)}
+            alt={b.title || "ব্যানার"}
+            className="absolute inset-0 hidden h-full w-full object-cover md:block"
+            fetchPriority={i === 0 ? "high" : "auto"}
+          />
         )}
-        {hasImage && <div className="absolute inset-0 bg-gradient-to-r from-[#F3EEE4]/95 via-[#F3EEE4]/70 to-transparent md:via-[#F3EEE4]/40" />}
+        {hasImage && <div className="absolute inset-0 hidden bg-gradient-to-r from-[#F3EEE4]/95 via-[#F3EEE4]/40 to-transparent md:block" />}
 
         {!hasImage && (
           <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 md:block">
@@ -65,7 +62,7 @@ export function HeroSlider({ banners, s }: { banners: BannerT[]; s: SiteSettings
           </div>
         )}
 
-        <div className="relative flex min-h-[340px] flex-col justify-center px-6 py-10 sm:px-10 md:min-h-[460px] md:px-14">
+        <div className={`relative flex flex-col justify-center px-6 sm:px-10 md:min-h-[460px] md:px-14 md:py-10 ${hasImage ? "pt-8 pb-2" : "min-h-[340px] py-10"}`}>
           <div className="max-w-[520px]">
             {b.tag && <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-brand-light">{b.tag}</p>}
             <h1 className="font-serif text-[34px] font-bold leading-[1.25] text-brand sm:text-5xl md:text-[56px]">{b.title}</h1>
@@ -91,6 +88,10 @@ export function HeroSlider({ banners, s }: { banners: BannerT[]; s: SiteSettings
             )}
           </div>
         </div>
+
+        {hasImage && (
+          <img src={img(b.mobileImage?.url || b.image!.url, 800)} alt="" className="relative block w-full md:hidden" />
+        )}
 
         {badge.enabled && (
           <div className="absolute right-4 top-0 hidden rounded-b-lg bg-brand px-4 pb-3 pt-4 text-center text-white sm:block md:right-8">

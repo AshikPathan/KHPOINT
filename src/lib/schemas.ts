@@ -22,8 +22,11 @@ export const categorySchema = z.object({
 export const productSchema = z.object({
   name: str(200).min(1, "পণ্যের নাম দিন"),
   slug: optStr(220),
+  headline: optStr(200),
   shortDescription: optStr(500),
   description: optStr(20000),
+  benefits: z.array(str(300)).max(20).default([]),
+  specs: z.array(z.object({ label: str(80), value: str(300) })).max(30).default([]),
   price: num.refine((v) => v > 0, "দাম দিন"),
   salePrice: num.optional().nullable(),
   images: z.array(imageSchema.extend({ alt: optStr(200) })).max(12).default([]),

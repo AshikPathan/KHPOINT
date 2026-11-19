@@ -18,8 +18,12 @@ export type ProductT = {
   _id: string;
   name: string;
   slug: string;
+  headline?: string;
   shortDescription?: string;
   description?: string;
+  benefits?: string[];
+  specs?: { label: string; value: string }[];
+  isDemo?: boolean;
   price: number;
   salePrice?: number | null;
   images: Img[];

@@ -6,6 +6,7 @@ const ProductSchema = new Schema(
   {
     name: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, trim: true },
+    headline: String,
     shortDescription: String,
     description: String,
     price: { type: Number, required: true, min: 0 },
@@ -19,6 +20,9 @@ const ProductSchema = new Schema(
     isActive: { type: Boolean, default: true },
     isFeatured: { type: Boolean, default: false },
     soldCount: { type: Number, default: 0 },
+    benefits: { type: [String], default: [] },
+    specs: { type: [{ label: String, value: String, _id: false }], default: [] },
+    isDemo: { type: Boolean, default: false },
     seo: { title: String, description: String, keywords: String },
   },
   { timestamps: true }

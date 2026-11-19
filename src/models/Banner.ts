@@ -14,6 +14,7 @@ const BannerSchema = new Schema(
     bgColor: { type: String, default: "#EFE9DD" },
     order: { type: Number, default: 0 },
     isActive: { type: Boolean, default: true },
+    isDemo: { type: Boolean, default: false },
   },
   { timestamps: true }
 );
