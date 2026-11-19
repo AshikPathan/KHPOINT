@@ -38,7 +38,7 @@ const OrderSchema = new Schema(
     transactionId: String,
     status: {
       type: String,
-      enum: ["pending", "confirmed", "shipped", "delivered", "cancelled"],
+      enum: ["pending", "confirmed", "processing", "on_hold", "shipped", "delivered", "cancelled", "returned"],
       default: "pending",
       index: true,
     },
