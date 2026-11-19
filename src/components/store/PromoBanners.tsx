@@ -23,12 +23,18 @@ export function PromoBanners({ banners }: { banners: BannerT[] }) {
             </span>
           </div>
           {b.image?.url && (
-            <img
-              src={img(b.image.url, 500)}
-              alt={b.title}
-              loading="lazy"
-              className="absolute bottom-0 right-0 h-full w-[48%] object-contain object-bottom transition duration-300 group-hover:scale-105"
-            />
+            <>
+              <img
+                src={img(b.image.url, 600)}
+                alt={b.title}
+                loading="lazy"
+                className="absolute inset-y-0 right-0 h-full w-[52%] object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-y-0 right-[34%] w-[24%]"
+                style={{ background: `linear-gradient(to right, ${b.bgColor || "#E4E9D6"}, transparent)` }}
+              />
+            </>
           )}
         </Link>
       ))}

@@ -1,0 +1,54 @@
+এই ফোল্ডারের সব ছবি Unsplash (https://unsplash.com) থেকে নেওয়া, Unsplash License-এর অধীনে
+(বাণিজ্যিক কাজেও ফ্রি, ক্রেডিট দেওয়া বাধ্যতামূলক নয়): https://unsplash.com/license
+এগুলো শুধু নমুনা পণ্যের জন্য — আসল বিক্রির আগে নিজের পণ্যের ছবি দিয়ে বদলান।
+
+ফাইল  ←  Unsplash ছবির আইডি (https://images.unsplash.com/photo-<আইডি>)
+headphones-black.jpg  ←  1505740420928-5e560c06d30e
+headphones-silver.jpg  ←  1583394838336-acd977736f90
+earbuds.jpg  ←  1590658268037-6bf12165a8df
+smartwatch-black.jpg  ←  1546868871-7041f2a55e12
+smartwatch-wrist.jpg  ←  1508685096489-7aacd43bd3b1
+speaker.jpg  ←  1589003077984-894e133dabab
+analog-watch.jpg  ←  1523275335684-37898b6baf30
+tshirt-white.jpg  ←  1521572163474-6864f9cf17ab
+shirt-denim.jpg  ←  1596755094514-f87e34085b2c
+shirt-set.jpg  ←  1602810318383-e386cc2a3ccf
+kurti.jpg  ←  1597983073493-88cd35cf93b0
+sneaker.jpg  ←  1491553895911-0055eca6402d
+handbag-red.jpg  ←  1584917865442-de89df76afd3
+handbag-woven.jpg  ←  1590874103328-eac38a683ce7
+backpack-navy.jpg  ←  1553062407-98eeb64c6a62
+backpack-brown.jpg  ←  1622560480605-d83c853bc5c3
+sunglasses-round.jpg  ←  1511499767150-a48a237f0083
+sunglasses-black.jpg  ←  1572635196237-14b3f281503f
+lamp.jpg  ←  1507473885765-e6ed057f782c
+mug-white.jpg  ←  1514228742587-6b1558fcca3d
+mug-latte.jpg  ←  1517256064527-09c73fc73e38
+plant-succulent.jpg  ←  1485955900006-10f4d324d411
+plant-cactus.jpg  ←  1459411552884-841db9b3cc2a
+cushion.jpg  ←  1579656381226-5fc0f0100c3b
+serum.jpg  ←  1611930022073-b7a4ba5fcccd
+cream.jpg  ←  1620916566398-39f1143ab7be
+skincare-set.jpg  ←  1612817288484-6f916006741a
+football.jpg  ←  1575361204480-aadea25e6e68
+football-night.jpg  ←  1614632537190-23e4146777db
+dumbbell.jpg  ←  1638536532686-d610adfc8e5c
+dumbbell-band.jpg  ←  1584735935682-2f2b69dff9d2
+yogamat.jpg  ←  1601925260368-ae2f83cf8b7f
+blocks.jpg  ←  1587654780291-39c9404d746b
+teddy.jpg  ←  1559454403-b8fb88521f11
+teddy-close.jpg  ←  1562040506-a9b32cb51b94
+notebook.jpg  ←  1517842645767-c639042777db
+notebook-spiral.jpg  ←  1531346878377-a5be20888e57
+books-shelf.jpg  ←  1495446815901-a7297e633e8d
+books-stack.jpg  ←  1497633762265-9d179a990aa6
+pet-bowl.jpg  ←  1589924691995-400dc9ecc119
+dog-hoodie.jpg  ←  1583337130417-3346a1be7dee
+room-chair.jpg  ←  1586023492125-27b2c045efd7
+hero-rack.jpg  ←  1490481651871-ab68de25d43d
+hero-sofa.jpg  ←  1555041469-a586c61ea9bc
+hero-rack-mobile.jpg  ←  1490481651871-ab68de25d43d
+hero-sofa-mobile.jpg  ←  1555041469-a586c61ea9bc
+promo-handbag.jpg  ←  1590874103328-eac38a683ce7
+promo-room.jpg  ←  1586023492125-27b2c045efd7
+promo-headphones.jpg  ←  1583394838336-acd977736f90

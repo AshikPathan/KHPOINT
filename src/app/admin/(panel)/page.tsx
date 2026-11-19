@@ -64,7 +64,7 @@ export default async function Dashboard({ searchParams }: { searchParams: SP }) 
       <h1 className="text-2xl font-bold">স্বাগতম, {admin.name} 👋</h1>
       <p className="mt-1 text-sm text-gray-500">আপনার দোকানের অবস্থা — <b className="text-gray-800">{periodLabel}</b></p>
 
-      {admin.role === "admin" && <DemoData products={demo.products} banners={demo.banners} total={productTotal} />}
+      {admin.role === "admin" && <DemoData products={demo.products} banners={demo.banners} total={productTotal} outdated={demo.outdated} demoTotal={demo.total} />}
 
       <div className="card mt-6 flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="no-scrollbar flex gap-2 overflow-x-auto">
