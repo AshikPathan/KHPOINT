@@ -9,6 +9,7 @@ import { getSettings } from "@/lib/settings";
 import { couponDiscount, deliveryCharge } from "@/lib/pricing";
 import { finalPrice } from "@/lib/format";
 import { restoreStock } from "@/lib/stock";
+import { refreshStore } from "@/lib/cache";
 
 // গ্রাহকের অর্ডার — দাম সবসময় সার্ভারে ডাটাবেস থেকে হিসাব হয়
 export const POST = handler(async (req: Request) => {
@@ -92,5 +93,7 @@ export const POST = handler(async (req: Request) => {
     statusHistory: [{ status: "pending", note: "অর্ডার করা হয়েছে", at: new Date() }],
   });
 
+  // স্টক বদলেছে, তাই দোকানের পেজ নতুন করা
+  refreshStore();
   return ok({ orderNumber: order.orderNumber, total: order.total }, 201);
 });

@@ -5,7 +5,7 @@ import { Category } from "@/models/Category";
 import { Page } from "@/models/Page";
 import { siteUrl } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 // নতুন পণ্য যোগ করলে sitemap নিজে থেকে আপডেট হয়
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

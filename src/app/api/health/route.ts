@@ -15,6 +15,8 @@ export async function GET() {
   };
 
   let database = "পরীক্ষা হয়নি";
+  let connectMs: number | undefined;
+  let pingMs: number | undefined;
   let hint = "";
   const uri = process.env.MONGODB_URI?.trim();
   if (uri) {
@@ -26,8 +28,12 @@ export async function GET() {
       hint = "লিংকে এখনও < > চিহ্ন আছে — <password> এর জায়গায় আসল পাসওয়ার্ড বসান, বন্ধনী ছাড়া";
     } else {
       try {
+        const t0 = Date.now();
         const conn = await mongoose.createConnection(uri, { serverSelectionTimeoutMS: 8000 }).asPromise();
+        connectMs = Date.now() - t0;
+        const t1 = Date.now();
         await conn.db?.admin().ping();
+        pingMs = Date.now() - t1;
         await conn.close();
         database = "যুক্ত হয়েছে ✅";
       } catch (e) {
@@ -41,5 +47,14 @@ export async function GET() {
       }
     }
   }
-  return NextResponse.json({ database, hint: hint || undefined, env }, { headers: { "Cache-Control": "no-store" } });
+  const speed =
+    pingMs === undefined
+      ? undefined
+      : {
+          "সার্ভার অঞ্চল (Vercel)": process.env.VERCEL_REGION || "লোকাল",
+          "ডাটাবেসে প্রথম সংযোগ (ms)": connectMs,
+          "প্রতিটা প্রশ্নে সময় (ms)": pingMs,
+          মন্তব্য: pingMs > 80 ? "ডাটাবেস অনেক দূরে — Vercel-এর অঞ্চল MongoDB-র অঞ্চলের কাছাকাছি করলে অ্যাডমিন অনেক দ্রুত হবে" : "ঠিক আছে ✅",
+        };
+  return NextResponse.json({ database, hint: hint || undefined, speed, env }, { headers: { "Cache-Control": "no-store" } });
 }

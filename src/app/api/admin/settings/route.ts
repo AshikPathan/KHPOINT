@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { revalidatePath } from "next/cache";
+import { refreshStore } from "@/lib/cache";
 import { body, fail, handler, ok } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
 import { can, type Permission } from "@/lib/permissions";
@@ -29,6 +29,6 @@ export const PATCH = handler(async (req: Request) => {
   await deleteImages(
     removedImageIds([before.logo, before.favicon, before.seo.ogImage], [saved.logo, saved.favicon, saved.seo.ogImage])
   );
-  revalidatePath("/", "layout");
+  refreshStore();
   return ok(saved);
 });

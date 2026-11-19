@@ -1,4 +1,4 @@
-import { revalidatePath } from "next/cache";
+import { refreshStore } from "@/lib/cache";
 import { dbConnect } from "@/lib/db";
 import { fail, handler, ok } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
@@ -10,7 +10,7 @@ export const POST = handler(async () => {
   if (a.role !== "admin") return fail("শুধু অ্যাডমিন এটা করতে পারবেন", 403);
   await dbConnect();
   const r = await importDemo();
-  revalidatePath("/", "layout");
+  refreshStore();
   return ok(r);
 });
 
@@ -19,7 +19,7 @@ export const DELETE = handler(async () => {
   if (a.role !== "admin") return fail("শুধু অ্যাডমিন এটা করতে পারবেন", 403);
   await dbConnect();
   const r = await removeDemo();
-  revalidatePath("/", "layout");
+  refreshStore();
   return ok(r);
 });
 

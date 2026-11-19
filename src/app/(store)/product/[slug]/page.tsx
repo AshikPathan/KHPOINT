@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { cache } from "react";
-import { dbConnect, plain } from "@/lib/db";
-import { Product } from "@/models/Product";
-import "@/models/Category";
 import type { ProductT } from "@/lib/types";
 import { ProductDetail } from "@/components/store/ProductDetail";
 import { ProductGrid } from "@/components/store/ProductGrid";
@@ -12,14 +8,17 @@ import { ProductTabs } from "@/components/store/ProductTabs";
 import { finalPrice, img } from "@/lib/format";
 import { siteUrl } from "@/lib/site";
 import { getSettings } from "@/lib/settings";
+import { getProductBySlug, getRelatedProducts } from "@/lib/queries";
+
+// পণ্যের পেজ প্রথমবার খোলার পর তৈরি হয়ে জমা থাকে, তাই পরের বার সাথে সাথে খোলে
+export const revalidate = 3600;
+export async function generateStaticParams() {
+  return [];
+}
 
 type P = Promise<{ slug: string }>;
 
-const getProduct = cache(async (slug: string) => {
-  await dbConnect();
-  const p = await Product.findOne({ slug: decodeURIComponent(slug), isActive: true }).populate("category", "name slug").lean();
-  return p ? plain<ProductT>(p) : null;
-});
+const getProduct = (slug: string) => getProductBySlug(decodeURIComponent(slug));
 
 export async function generateMetadata({ params }: { params: P }): Promise<Metadata> {
   const p = await getProduct((await params).slug);
@@ -39,12 +38,7 @@ export default async function ProductPage({ params }: { params: P }) {
   const p = await getProduct((await params).slug);
   if (!p) notFound();
   const cat = typeof p.category === "object" && p.category ? p.category : null;
-  const [related, s] = await Promise.all([
-    cat
-      ? Product.find({ category: cat._id, isActive: true, _id: { $ne: p._id } }).sort({ soldCount: -1 }).limit(8).lean()
-      : Promise.resolve([]),
-    getSettings(),
-  ]);
+  const [related, s] = await Promise.all([cat ? getRelatedProducts(String(cat._id), p._id) : Promise.resolve([] as ProductT[]), getSettings()]);
 
   const ld = {
     "@context": "https://schema.org",
@@ -80,7 +74,7 @@ export default async function ProductPage({ params }: { params: P }) {
       {related.length > 0 && (
         <section className="mt-8">
           <h2 className="mb-4 font-serif text-xl font-bold">একই রকম আরও পণ্য</h2>
-          <ProductGrid products={plain<ProductT[]>(related)} />
+          <ProductGrid products={related} />
         </section>
       )}
     </div>

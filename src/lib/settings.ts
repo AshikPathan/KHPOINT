@@ -2,13 +2,20 @@ import "server-only";
 import { cache } from "react";
 import { dbConnect } from "./db";
 import { Setting } from "@/models/Setting";
-import { mergeSettings, type SiteSettings } from "./settings-types";
+import { DEFAULT_SETTINGS, mergeSettings, type SiteSettings } from "./settings-types";
+import { cached } from "./cache";
 
-export const getSettings = cache(async (): Promise<SiteSettings> => {
-  await dbConnect();
-  const doc = await Setting.findOne({ key: "site" }).lean();
-  return mergeSettings(doc?.data);
-});
+const loadSettings = cached(
+  async (): Promise<SiteSettings> => {
+    await dbConnect();
+    const doc = await Setting.findOne({ key: "site" }).lean();
+    return mergeSettings(doc?.data);
+  },
+  "settings",
+  DEFAULT_SETTINGS
+);
+
+export const getSettings = cache(loadSettings);
 
 export async function saveSettings(patch: Partial<SiteSettings>): Promise<SiteSettings> {
   await dbConnect();

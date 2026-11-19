@@ -4,6 +4,9 @@ import { Footer } from "@/components/store/Footer";
 import { getSettings } from "@/lib/settings";
 import { getCategories } from "@/lib/queries";
 
+// দোকানের পেজ তৈরি হয়ে জমা থাকে (দ্রুত খোলে); অ্যাডমিন থেকে কিছু বদলালে সাথে সাথে নতুন হয়
+export const revalidate = 600;
+
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
   const [s, categories] = await Promise.all([getSettings(), getCategories()]);
   return (

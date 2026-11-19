@@ -3,11 +3,14 @@ import { Types, type FilterQuery } from "mongoose";
 import { dbConnect, plain } from "./db";
 import { Product } from "@/models/Product";
 import type { ProductT } from "./types";
+import { cached } from "./cache";
 
 
 export const PAGE_SIZE = 20;
 
-export async function findProducts(opts: { q?: string; sort?: string; categoryId?: string; page?: number }) {
+type FindOpts = { q?: string; sort?: string; categoryId?: string; page?: number };
+
+async function findProductsRaw(opts: FindOpts) {
   await dbConnect();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const filter: FilterQuery<any> = { isActive: true };
@@ -38,3 +41,6 @@ export async function findProducts(opts: { q?: string; sort?: string; categoryId
   ]);
   return { items: plain<ProductT[]>(items), total, page, pages: Math.max(1, Math.ceil(total / PAGE_SIZE)) };
 }
+
+/** খোঁজা/সাজানোর ফলাফল ক্যাশে রাখা (৫ মিনিট, বা অ্যাডমিন থেকে কিছু বদলালে নতুন) */
+export const findProducts = cached(findProductsRaw, "find-products", { items: [] as ProductT[], total: 0, page: 1, pages: 1 }, 300);

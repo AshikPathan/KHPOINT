@@ -1,7 +1,7 @@
 import "server-only";
 import type { Model } from "mongoose";
 import type { ZodType } from "zod";
-import { revalidatePath } from "next/cache";
+import { refreshStore } from "./cache";
 import { dbConnect } from "./db";
 import { requireApiAdmin } from "./auth";
 import { body, fail, handler, isObjectId, ok } from "./api";
@@ -20,7 +20,7 @@ type Opts<T> = {
 };
 
 function refresh() {
-  revalidatePath("/", "layout");
+  refreshStore();
 }
 
 /** সাধারণ তৈরি/এডিট/ডিলিট API একবারে বানানোর সহায়ক */
