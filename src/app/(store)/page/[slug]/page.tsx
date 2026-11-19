@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { cache } from "react";
-import { dbConnect } from "@/lib/db";
-import { Page } from "@/models/Page";
+import { getPageBySlug } from "@/lib/queries";
+
+export const revalidate = 3600;
+export async function generateStaticParams() {
+  return [];
+}
 
 type P = Promise<{ slug: string }>;
 
-const getPage = cache(async (slug: string) => {
-  await dbConnect();
-  return Page.findOne({ slug: decodeURIComponent(slug), isActive: true }).lean();
-});
+const getPage = (slug: string) => getPageBySlug(decodeURIComponent(slug));
 
 export async function generateMetadata({ params }: { params: P }): Promise<Metadata> {
   const p = await getPage((await params).slug);

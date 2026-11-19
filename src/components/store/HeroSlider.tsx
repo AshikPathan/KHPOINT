@@ -7,6 +7,8 @@ import type { SiteSettings } from "@/lib/settings-types";
 import { img } from "@/lib/format";
 import { LogoMark } from "@/components/Logo";
 
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
 const TRUST_ICONS = [ShieldCheck, Tag, Users, BadgeCheck];
 
 function Leaf({ className, style }: { className?: string; style?: React.CSSProperties }) {
@@ -42,12 +44,16 @@ export function HeroSlider({ banners, s }: { banners: BannerT[]; s: SiteSettings
         style={{ backgroundColor: b.bgColor || "#EFE9DD" }}
       >
         {hasImage && (
-          <img
-            src={img(b.image!.url, 1600)}
-            alt={b.title || "ব্যানার"}
-            className="absolute inset-0 hidden h-full w-full object-cover md:block"
-            fetchPriority={i === 0 ? "high" : "auto"}
-          />
+          <picture>
+            {/* মোবাইলে বড় ছবি ডাউনলোড না করতে খালি ছবি */}
+            <source media="(max-width: 767px)" srcSet={BLANK} />
+            <img
+              src={img(b.image!.url, 1600)}
+              alt={b.title || "ব্যানার"}
+              className="absolute inset-0 hidden h-full w-full object-cover md:block"
+              fetchPriority={i === 0 ? "high" : "auto"}
+            />
+          </picture>
         )}
         {hasImage && <div className="absolute inset-0 hidden bg-gradient-to-r from-[#F3EEE4] from-15% via-[#F3EEE4]/80 via-45% to-transparent to-75% md:block" />}
 
@@ -90,7 +96,10 @@ export function HeroSlider({ banners, s }: { banners: BannerT[]; s: SiteSettings
         </div>
 
         {hasImage && (
-          <img src={img(b.mobileImage?.url || b.image!.url, 800)} alt="" className="relative block w-full md:hidden" />
+          <picture>
+            <source media="(min-width: 768px)" srcSet={BLANK} />
+            <img src={img(b.mobileImage?.url || b.image!.url, 800)} alt="" className="relative block w-full md:hidden" fetchPriority={i === 0 ? "high" : "auto"} />
+          </picture>
         )}
 
         {badge.enabled && (

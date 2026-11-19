@@ -42,9 +42,27 @@ export function slugify(input: string): string {
     .replace(/^-|-$/g, "");
 }
 
-/** Cloudinary ছবির URL-এ আকার ও ফরম্যাট অপ্টিমাইজেশন যোগ করা */
+// আগের সংস্করণের আঁকা নমুনা ছবির জায়গায় আসল ছবি (পুরোনো ডাটায় ভাঙা ছবি যেন না দেখায়)
+const OLD_DEMO_ART: Record<string, string> = {
+  "headphones-black": "headphones-black", "headphones-green": "headphones-silver", earbuds: "earbuds",
+  "smartwatch-black": "smartwatch-black", "smartwatch-green": "smartwatch-wrist", speaker: "speaker", powerbank: "analog-watch",
+  "tshirt-green": "tshirt-white", "tshirt-white": "tshirt-white", "tshirt-navy": "tshirt-white", "shirt-olive": "shirt-denim",
+  "shirt-blue": "shirt-set", "panjabi-cream": "kurti", "panjabi-maroon": "kurti", "sneaker-white": "sneaker", "sneaker-green": "sneaker",
+  "handbag-green": "handbag-red", "handbag-tan": "handbag-woven", backpack: "backpack-navy", sunglasses: "sunglasses-black",
+  perfume: "skincare-set", serum: "serum", cream: "cream", lamp: "lamp", mug: "mug-white", plant: "plant-succulent", cushion: "cushion",
+  football: "football", dumbbell: "dumbbell", yogamat: "yogamat", blocks: "blocks", teddy: "teddy", book: "books-shelf",
+  "book-kids": "books-stack", notebook: "notebook", petbowl: "pet-bowl", petball: "dog-hoodie", "hero-banner": "hero-rack",
+  "hero-banner-mobile": "hero-rack-mobile", "promo-handbag": "promo-handbag", "promo-lamp": "promo-room", "promo-watch": "promo-headphones",
+};
+
+/** ছবির URL অপ্টিমাইজ: Cloudinary-তে আকার ও ফরম্যাট, নমুনা ছবিতে ছোট WebP সংস্করণ */
 export function img(url: string | undefined | null, width?: number): string {
   if (!url) return "";
+  const old = url.match(/^\/demo\/([a-z-]+)\.svg$/);
+  if (old && OLD_DEMO_ART[old[1]]) url = `/demo/photos/${OLD_DEMO_ART[old[1]]}.jpg`;
+  if (url.startsWith("/demo/photos/") && url.endsWith(".jpg")) {
+    return url.replace(/\.jpg$/, width && width <= 500 ? "-400.webp" : ".webp");
+  }
   if (!url.includes("res.cloudinary.com") || !url.includes("/upload/")) return url;
   const t = ["f_auto", "q_auto", width ? `w_${width}` : null, width ? "c_limit" : null].filter(Boolean).join(",");
   return url.replace("/upload/", `/upload/${t}/`);

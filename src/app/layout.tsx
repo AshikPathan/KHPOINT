@@ -1,14 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+// ফন্ট সাইটের নিজের সার্ভার থেকে আসে (Google-এর বাইরের রিকোয়েস্ট নেই, তাই দ্রুত)
+import "@fontsource/hind-siliguri/400.css";
+import "@fontsource/hind-siliguri/500.css";
+import "@fontsource/hind-siliguri/600.css";
+import "@fontsource/hind-siliguri/700.css";
+import "@fontsource/noto-serif-bengali/700.css";
 import "./globals.css";
 import { getSettings } from "@/lib/settings";
 import { DEFAULT_SETTINGS } from "@/lib/settings-types";
 import { img } from "@/lib/format";
 import { siteUrl } from "@/lib/site";
 import { ToastProvider } from "@/components/Toast";
-
-// অ্যাডমিন থেকে করা পরিবর্তন সাথে সাথে সাইটে দেখানোর জন্য
-export const dynamic = "force-dynamic";
 
 async function safeSettings() {
   try {
@@ -28,7 +31,9 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: s.seo.keywords,
     openGraph: { type: "website", siteName: s.siteName, title: s.seo.title, description: s.seo.description, images: og, locale: "bn_BD" },
     twitter: { card: "summary_large_image", title: s.seo.title, description: s.seo.description, images: og },
-    icons: s.favicon?.url ? { icon: img(s.favicon.url, 64) } : { icon: "/favicon.svg" },
+    icons: s.favicon?.url
+      ? { icon: img(s.favicon.url, 64), apple: img(s.favicon.url, 180) }
+      : { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-touch-icon.png" },
     verification: s.seo.googleVerification ? { google: s.seo.googleVerification } : undefined,
   };
 }
@@ -41,15 +46,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const pixel = s.seo.fbPixelId?.trim();
   return (
     <html lang="bn">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap"
-        />
-      </head>
       <body>
         <ToastProvider>{children}</ToastProvider>
         {ga && /^[A-Z0-9-]+$/i.test(ga) && (

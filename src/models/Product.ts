@@ -30,6 +30,9 @@ const ProductSchema = new Schema(
 
 ProductSchema.index({ name: "text", shortDescription: "text" });
 ProductSchema.index({ category: 1, isActive: 1 });
+ProductSchema.index({ isActive: 1, isFeatured: 1, updatedAt: -1 });
+ProductSchema.index({ isActive: 1, createdAt: -1 });
+ProductSchema.index({ isDemo: 1 });
 
 export const Product: Model<InferSchemaType<typeof ProductSchema>> =
   models.Product || model("Product", ProductSchema);

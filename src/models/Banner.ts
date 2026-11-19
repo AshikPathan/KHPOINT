@@ -19,4 +19,6 @@ const BannerSchema = new Schema(
   { timestamps: true }
 );
 
+BannerSchema.index({ type: 1, isActive: 1, order: 1 });
+
 export const Banner: Model<InferSchemaType<typeof BannerSchema>> = models.Banner || model("Banner", BannerSchema);

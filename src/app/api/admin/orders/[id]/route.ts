@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
+import { refreshStore } from "@/lib/cache";
 import { dbConnect } from "@/lib/db";
 import { Order } from "@/models/Order";
 import { body, fail, handler, isObjectId, ok } from "@/lib/api";
@@ -76,6 +77,7 @@ export const PATCH = handler(async (req: Request, ctx: Ctx) => {
 
   await order.save();
   revalidatePath("/admin", "layout");
+  refreshStore();
   return ok(order);
 });
 
@@ -87,5 +89,6 @@ export const DELETE = handler(async (_req: Request, ctx: Ctx) => {
   await dbConnect();
   if ((await deleteOrders([id])) === 0) return fail("অর্ডার পাওয়া যায়নি", 404);
   revalidatePath("/admin", "layout");
+  refreshStore();
   return ok({ ok: true });
 });
