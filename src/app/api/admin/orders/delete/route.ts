@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import { refreshStore } from "@/lib/cache";
+import { refreshStoreData } from "@/lib/cache";
 import { dbConnect } from "@/lib/db";
 import { body, fail, handler, ok } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
@@ -14,6 +14,6 @@ export const POST = handler(async (req: Request) => {
   const deleted = await deleteOrders(ids);
   if (deleted === 0) return fail("অর্ডার পাওয়া যায়নি", 404);
   revalidatePath("/admin", "layout");
-  refreshStore();
+  refreshStoreData();
   return ok({ deleted });
 });

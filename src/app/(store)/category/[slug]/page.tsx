@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { findProducts } from "@/lib/catalog";
-import { getCategories } from "@/lib/queries";
-import { Listing } from "@/components/store/Listing";
+import { getCategories, getListingProducts } from "@/lib/queries";
+import { ListingClient } from "@/components/store/ListingClient";
 
 type P = Promise<{ slug: string }>;
-type SP = Promise<{ sort?: string; page?: string }>;
+
+// সব ক্যাটাগরির পেজ আগে থেকে তৈরি থাকে, তাই ক্লিক করার সাথে সাথে খোলে
+export const revalidate = 3600;
+export async function generateStaticParams() {
+  const cats = await getCategories();
+  return cats.map((c) => ({ slug: c.slug }));
+}
 
 async function find(slug: string) {
   const all = await getCategories();
@@ -22,17 +27,10 @@ export async function generateMetadata({ params }: { params: P }): Promise<Metad
   };
 }
 
-export default async function CategoryPage({ params, searchParams }: { params: P; searchParams: SP }) {
-  const [{ slug }, sp] = await Promise.all([params, searchParams]);
+export default async function CategoryPage({ params }: { params: P }) {
+  const { slug } = await params;
   const { all, cat } = await find(slug);
   if (!cat) notFound();
-  const res = await findProducts({ categoryId: cat._id, sort: sp.sort, page: Number(sp.page) || 1 });
-  const href = (p: number) => {
-    const u = new URLSearchParams();
-    if (sp.sort) u.set("sort", sp.sort);
-    if (p > 1) u.set("page", String(p));
-    const s = u.toString();
-    return `/category/${cat.slug}${s ? `?${s}` : ""}`;
-  };
-  return <Listing title={cat.name} {...res} products={res.items} categories={all} activeSlug={cat.slug} pageHref={href} />;
+  const products = await getListingProducts(cat._id);
+  return <ListingClient title={cat.name} products={products} categories={all} activeSlug={cat.slug} basePath={`/category/${cat.slug}`} />;
 }
