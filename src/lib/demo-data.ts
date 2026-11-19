@@ -1,5 +1,5 @@
 // নমুনা পণ্য ও ব্যানার — অ্যাডমিন প্যানেল থেকে এক ক্লিকে যোগ বা মুছে ফেলা যায়।
-// সব ছবি public/demo ফোল্ডারে (scripts/generate-demo-art.mjs দিয়ে তৈরি)।
+// সব ছবি public/demo/photos ফোল্ডারে — Unsplash-এর ফ্রি লাইসেন্সের আসল ছবি (তালিকা: CREDITS.txt)।
 
 export type DemoProduct = {
   slug: string;
@@ -40,8 +40,8 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 4500,
     salePrice: 3490,
     stock: 25,
-    images: ["headphones-black.svg", "headphones-green.svg"],
-    colors: ["কালো", "সবুজ"],
+    images: ["photos/headphones-black.jpg", "photos/headphones-silver.jpg"],
+    colors: ["কালো", "সিলভার"],
     featured: true,
   },
   {
@@ -62,7 +62,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 2200,
     salePrice: 1690,
     stock: 40,
-    images: ["earbuds.svg"],
+    images: ["photos/earbuds.jpg"],
     featured: true,
   },
   {
@@ -84,8 +84,8 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 3800,
     salePrice: 2990,
     stock: 30,
-    images: ["smartwatch-black.svg", "smartwatch-green.svg"],
-    colors: ["কালো", "সবুজ"],
+    images: ["photos/smartwatch-black.jpg", "photos/smartwatch-wrist.jpg"],
+    colors: ["কালো"],
     featured: true,
   },
   {
@@ -101,22 +101,22 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 2500,
     salePrice: 1950,
     stock: 18,
-    images: ["speaker.svg"],
+    images: ["photos/speaker.jpg"],
   },
   {
-    slug: "fast-charging-power-bank-20000",
-    category: "electronics",
-    name: "ফাস্ট চার্জিং পাওয়ার ব্যাংক ২০০০০mAh",
-    headline: "ফোন কখনো বন্ধ হবে না",
-    shortDescription: "২০০০০mAh ক্ষমতা, ২২.৫ ওয়াট ফাস্ট চার্জিং আর একসাথে দুটি ডিভাইস চার্জ।",
+    slug: "minimal-analog-wrist-watch",
+    category: "fashion",
+    name: "মিনিমাল অ্যানালগ রিস্টওয়াচ",
+    headline: "সাধারণ ডিজাইনে অসাধারণ রুচি",
+    shortDescription: "পরিষ্কার ডায়াল আর নরম সিলিকন বেল্টের হালকা ও মার্জিত অ্যানালগ ঘড়ি।",
     description:
-      "দীর্ঘ যাত্রা বা লোডশেডিংয়ে এই পাওয়ার ব্যাংক আপনার ভরসা। একবার পূর্ণ চার্জে সাধারণ স্মার্টফোন ৪-৫ বার চার্জ করা যায়।\n\nএলইডি লাইট দেখে বোঝা যায় কতটুকু চার্জ বাকি আছে। অতিরিক্ত গরম ও শর্ট সার্কিট থেকে সুরক্ষার ব্যবস্থা আছে।",
-    benefits: ["স্মার্টফোন ৪-৫ বার পূর্ণ চার্জ", "২২.৫ ওয়াট ফাস্ট চার্জিং", "একসাথে দুটি ডিভাইস চার্জ", "অতিরিক্ত গরম ও শর্ট সার্কিট সুরক্ষা"],
-    specs: [["ক্ষমতা", "২০০০০mAh"], ["আউটপুট", "২২.৫ ওয়াট"], ["পোর্ট", "টাইপ-সি + ২টি USB"], ["ওজন", "৩৮০ গ্রাম"]],
-    price: 2400,
-    salePrice: 1850,
-    stock: 35,
-    images: ["powerbank.svg"],
+      "যেকোনো পোশাকের সাথে মানিয়ে যায় এমন সাদামাটা কিন্তু রুচিশীল ডিজাইন। পাতলা কেস আর হালকা ওজনের জন্য সারাদিন পরে থাকলেও বোঝা যায় না।\n\nনির্ভরযোগ্য কোয়ার্টজ মুভমেন্ট সঠিক সময় দেয়। হাত ধোয়া বা হালকা বৃষ্টিতে নষ্ট হয় না।",
+    benefits: ["পরিষ্কার ও সহজে পড়া যায় এমন ডায়াল", "নরম সিলিকন বেল্ট — ত্বকে আরামদায়ক", "হালকা ও পাতলা কেস", "৩ ATM পানিরোধী — হাত ধোয়ায় নিশ্চিন্ত"],
+    specs: [["মুভমেন্ট", "কোয়ার্টজ"], ["কেসের মাপ", "৩৮ মিমি"], ["বেল্ট", "সিলিকন"], ["পানিরোধী", "৩ ATM"], ["ওয়ারেন্টি", "৬ মাস"]],
+    price: 2200,
+    salePrice: 1690,
+    stock: 30,
+    images: ["photos/analog-watch.jpg"],
   },
 
   // ---------- ফ্যাশন ----------
@@ -133,9 +133,9 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 650,
     salePrice: 490,
     stock: 120,
-    images: ["tshirt-green.svg", "tshirt-white.svg", "tshirt-navy.svg"],
+    images: ["photos/tshirt-white.jpg"],
     sizes: ["M", "L", "XL", "XXL"],
-    colors: ["সবুজ", "সাদা", "নেভি"],
+    colors: ["সাদা", "কালো", "নেভি"],
     featured: true,
   },
   {
@@ -151,27 +151,26 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 1650,
     salePrice: 1290,
     stock: 60,
-    images: ["shirt-olive.svg", "shirt-blue.svg"],
+    images: ["photos/shirt-denim.jpg", "photos/shirt-set.jpg"],
     sizes: ["M", "L", "XL"],
-    colors: ["অলিভ", "আকাশি"],
+    colors: ["ডেনিম নীল", "সাদা", "মেরুন"],
     featured: true,
   },
   {
-    slug: "premium-cotton-panjabi",
+    slug: "printed-cotton-kurti",
     category: "fashion",
-    name: "প্রিমিয়াম কটন পাঞ্জাবি",
-    headline: "উৎসবে আভিজাত্য, প্রতিদিনে আরাম",
-    shortDescription: "নরম কটনের কাপড়ে সূক্ষ্ম কাজের কলার ও সোনালি বোতামের পাঞ্জাবি।",
+    name: "প্রিন্টেড কটন কুর্তি",
+    headline: "রঙিন নকশায় প্রতিদিনের আরাম",
+    shortDescription: "নরম কটনের উজ্জ্বল প্রিন্টের কুর্তি — অফিস, ক্লাস বা দাওয়াতে মানানসই।",
     description:
-      "ঈদ, বিয়ে বা জুম্মার নামাজ — যেকোনো উপলক্ষে এই পাঞ্জাবি আপনাকে দেবে মার্জিত ও রুচিশীল চেহারা। কটনের কাপড় নরম ও আরামদায়ক।\n\nকলার ও প্লাকেটে সূক্ষ্ম কাজ আর সোনালি বোতাম পাঞ্জাবিটিকে করেছে বিশেষ।",
-    benefits: ["নরম ও আরামদায়ক প্রিমিয়াম কটন", "কলার ও প্লাকেটে সূক্ষ্ম কাজ", "উৎসব ও দৈনন্দিন দুইভাবেই মানানসই", "রং ফিকে হয় না"],
-    specs: [["কাপড়", "প্রিমিয়াম কটন"], ["দৈর্ঘ্য", "৪০-৪৪ ইঞ্চি (সাইজ অনুযায়ী)"], ["ফিট", "রেগুলার"], ["যত্ন", "হালকা গরম পানিতে ধোবেন"]],
-    price: 2400,
-    salePrice: 1890,
-    stock: 45,
-    images: ["panjabi-cream.svg", "panjabi-maroon.svg"],
-    sizes: ["38", "40", "42", "44"],
-    colors: ["ক্রিম", "মেরুন"],
+      "আরামদায়ক কটনের কাপড়ে উজ্জ্বল রং আর সূক্ষ্ম প্রিন্ট — প্রতিদিন পরার জন্য বা ছোট অনুষ্ঠানে দুইভাবেই মানিয়ে যায়।\n\nরং পাকা, তাই ধোয়ার পরেও উজ্জ্বলতা থাকে। লেগিংস, প্যান্ট বা পালাজ্জোর সাথে পরা যায়।",
+    benefits: ["নরম ও বাতাস চলাচলের উপযোগী কটন", "পাকা রং — ধোয়ার পরেও উজ্জ্বল", "অফিস, ক্লাস ও দাওয়াতে মানানসই", "আরামদায়ক রেগুলার ফিট"],
+    specs: [["কাপড়", "১০০% কটন"], ["দৈর্ঘ্য", "৪০-৪২ ইঞ্চি"], ["হাতা", "থ্রি-কোয়ার্টার"], ["যত্ন", "ঠান্ডা পানিতে আলাদা ধোবেন"]],
+    price: 1650,
+    salePrice: 1290,
+    stock: 40,
+    images: ["photos/kurti.jpg"],
+    sizes: ["S", "M", "L", "XL"],
     featured: true,
   },
   {
@@ -187,9 +186,9 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 2800,
     salePrice: 2190,
     stock: 40,
-    images: ["sneaker-white.svg", "sneaker-green.svg"],
+    images: ["photos/sneaker.jpg"],
     sizes: ["39", "40", "41", "42", "43", "44"],
-    colors: ["সাদা", "সবুজ"],
+    colors: ["ধূসর", "কালো"],
   },
   {
     slug: "classic-leather-handbag",
@@ -204,8 +203,8 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 2600,
     salePrice: 1990,
     stock: 22,
-    images: ["handbag-green.svg", "handbag-tan.svg"],
-    colors: ["সবুজ", "বাদামি"],
+    images: ["photos/handbag-red.jpg", "photos/handbag-woven.jpg"],
+    colors: ["লাল", "কমলা"],
     featured: true,
   },
   {
@@ -221,7 +220,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 2200,
     salePrice: 1690,
     stock: 28,
-    images: ["backpack.svg"],
+    images: ["photos/backpack-navy.jpg", "photos/backpack-brown.jpg"],
   },
   {
     slug: "polarized-sunglasses",
@@ -236,7 +235,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 1500,
     salePrice: 990,
     stock: 50,
-    images: ["sunglasses.svg"],
+    images: ["photos/sunglasses-round.jpg", "photos/sunglasses-black.jpg"],
   },
 
   // ---------- ঘর ও জীবনযাপন ----------
@@ -253,7 +252,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 2400,
     salePrice: 1790,
     stock: 15,
-    images: ["lamp.svg"],
+    images: ["photos/lamp.jpg"],
     featured: true,
   },
   {
@@ -269,7 +268,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 550,
     salePrice: 390,
     stock: 80,
-    images: ["mug.svg"],
+    images: ["photos/mug-white.jpg", "photos/mug-latte.jpg"],
   },
   {
     slug: "indoor-plant-with-pot",
@@ -284,7 +283,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 950,
     salePrice: 750,
     stock: 20,
-    images: ["plant.svg"],
+    images: ["photos/plant-succulent.jpg", "photos/plant-cactus.jpg"],
   },
   {
     slug: "handloom-cushion-cover",
@@ -299,7 +298,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 900,
     salePrice: 690,
     stock: 35,
-    images: ["cushion.svg"],
+    images: ["photos/cushion.jpg"],
   },
 
   // ---------- বিউটি ----------
@@ -316,7 +315,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 1200,
     salePrice: 890,
     stock: 60,
-    images: ["serum.svg"],
+    images: ["photos/serum.jpg"],
     featured: true,
   },
   {
@@ -332,22 +331,22 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 750,
     salePrice: 590,
     stock: 70,
-    images: ["cream.svg"],
+    images: ["photos/cream.jpg"],
   },
   {
-    slug: "floral-eau-de-parfum",
+    slug: "natural-skincare-gift-set",
     category: "beauty",
-    name: "ফ্লোরাল ও দ্য পারফিউম",
-    headline: "দীর্ঘস্থায়ী মিষ্টি সুবাস",
-    shortDescription: "ফুলের হালকা মিষ্টি ঘ্রাণের ৫০ মিলি পারফিউম — ৮ ঘণ্টা পর্যন্ত স্থায়ী।",
+    name: "ন্যাচারাল স্কিনকেয়ার গিফট সেট",
+    headline: "এক বাক্সে পুরো স্কিনকেয়ার রুটিন",
+    shortDescription: "ফেস অয়েল, ক্লিনজার ও ময়েশ্চারাইজারসহ প্রাকৃতিক উপাদানের স্কিনকেয়ার সেট।",
     description:
-      "গোলাপ, জুঁই আর হালকা ভ্যানিলার মিশ্রণে তৈরি এই সুবাস দিন থেকে সন্ধ্যা পর্যন্ত আপনাকে রাখবে সতেজ।\n\nসুন্দর কাচের বোতলটি উপহার দেওয়ার জন্যও চমৎকার।",
-    benefits: ["৮ ঘণ্টা পর্যন্ত স্থায়ী সুবাস", "হালকা ফুলের মিষ্টি ঘ্রাণ", "অফিস ও অনুষ্ঠান দুটোতেই মানানসই", "উপহারের জন্য সুন্দর বোতল"],
-    specs: [["পরিমাণ", "৫০ মিলি"], ["ধরন", "ও দ্য পারফিউম"], ["সুবাস", "গোলাপ, জুঁই, ভ্যানিলা"]],
-    price: 2200,
-    salePrice: 1650,
-    stock: 25,
-    images: ["perfume.svg"],
+      "প্রাকৃতিক উপাদানে তৈরি এই সেটে আছে প্রতিদিনের স্কিনকেয়ারের প্রয়োজনীয় সবকিছু। নিজের জন্য বা প্রিয়জনকে উপহার দেওয়ার জন্য চমৎকার।\n\nপ্রথমবার ব্যবহারের আগে হাতে অল্প লাগিয়ে পরীক্ষা করে নিন।",
+    benefits: ["এক সেটে ক্লিনজার, ফেস অয়েল ও ময়েশ্চারাইজার", "প্রাকৃতিক উপাদানসমৃদ্ধ", "সুন্দর উপহারের বাক্স", "সব ধরনের ত্বকের জন্য"],
+    specs: [["সেটে আছে", "৩টি পণ্য"], ["ত্বকের ধরন", "সব ধরনের"], ["প্যাকেজিং", "উপহারের বাক্স"]],
+    price: 2800,
+    salePrice: 2190,
+    stock: 20,
+    images: ["photos/skincare-set.jpg"],
   },
 
   // ---------- খেলাধুলা ----------
@@ -364,7 +363,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 1300,
     salePrice: 990,
     stock: 30,
-    images: ["football.svg"],
+    images: ["photos/football.jpg", "photos/football-night.jpg"],
   },
   {
     slug: "adjustable-dumbbell-set",
@@ -379,7 +378,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 3200,
     salePrice: 2590,
     stock: 12,
-    images: ["dumbbell.svg"],
+    images: ["photos/dumbbell.jpg", "photos/dumbbell-band.jpg"],
   },
   {
     slug: "non-slip-yoga-mat",
@@ -394,7 +393,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 1400,
     salePrice: 1090,
     stock: 25,
-    images: ["yogamat.svg"],
+    images: ["photos/yogamat.jpg"],
   },
 
   // ---------- খেলনা ও শিশু ----------
@@ -411,7 +410,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 1100,
     salePrice: 850,
     stock: 30,
-    images: ["blocks.svg"],
+    images: ["photos/blocks.jpg"],
   },
   {
     slug: "soft-teddy-bear",
@@ -426,7 +425,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 950,
     salePrice: 750,
     stock: 25,
-    images: ["teddy.svg"],
+    images: ["photos/teddy.jpg", "photos/teddy-close.jpg"],
   },
 
   // ---------- বই ----------
@@ -443,22 +442,22 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 450,
     salePrice: 350,
     stock: 100,
-    images: ["notebook.svg"],
+    images: ["photos/notebook.jpg", "photos/notebook-spiral.jpg"],
   },
   {
-    slug: "kids-picture-story-book",
+    slug: "curated-book-bundle",
     category: "books",
-    name: "শিশুদের রঙিন ছবির গল্পের বই",
-    headline: "ছবিতে গল্প, গল্পে শেখা",
-    shortDescription: "বড় অক্ষর ও রঙিন ছবিসহ শিশুদের জন্য ১০টি নীতিকথার গল্প।",
+    name: "বাছাই করা বই বান্ডেল (৫টি বই)",
+    headline: "এক প্যাকেটে পাঁচ ধরনের পড়া",
+    shortDescription: "উপন্যাস, গল্প, আত্মোন্নয়ন ও ভ্রমণের বাছাই করা ৫টি বইয়ের বান্ডেল।",
     description:
-      "সহজ ভাষা, বড় অক্ষর আর প্রতিটি পাতায় রঙিন ছবি — শিশু নিজেই পড়তে আগ্রহী হবে। প্রতিটি গল্পের শেষে আছে ছোট একটি শিক্ষা।\n\nমোটা ও টেকসই পাতা, শিশুর হাতে সহজে ছেঁড়ে না।",
-    benefits: ["বড় অক্ষর ও সহজ ভাষা", "প্রতিটি পাতায় রঙিন ছবি", "নীতিকথার মাধ্যমে ভালো অভ্যাস শেখা", "মোটা ও টেকসই পাতা"],
-    specs: [["গল্প", "১০টি"], ["পাতা", "৪৮"], ["বয়স", "৪-৮ বছর"], ["ভাষা", "বাংলা"]],
-    price: 350,
-    salePrice: 280,
-    stock: 50,
-    images: ["book-kids.svg"],
+      "নতুন পাঠক বা বইপ্রেমী — দুজনের জন্যই চমৎকার একটি সংগ্রহ। আলাদা আলাদা কেনার চেয়ে বান্ডেলে দাম কম।\n\n(এটি নমুনা পণ্য — আপনার আসল বইয়ের নাম, লেখক ও তথ্য অ্যাডমিন থেকে বসান।)",
+    benefits: ["৫টি ভিন্ন ধরনের বই এক প্যাকেটে", "আলাদা কেনার চেয়ে সাশ্রয়ী", "উপহারের জন্য চমৎকার", "পরিষ্কার ছাপা ও টেকসই বাঁধাই"],
+    specs: [["বইয়ের সংখ্যা", "৫টি"], ["ভাষা", "বাংলা"], ["বাঁধাই", "পেপারব্যাক ও হার্ডকভার"]],
+    price: 1800,
+    salePrice: 1390,
+    stock: 15,
+    images: ["photos/books-stack.jpg"],
   },
   {
     slug: "bengali-classic-story-collection",
@@ -473,7 +472,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 550,
     salePrice: 450,
     stock: 40,
-    images: ["book.svg"],
+    images: ["photos/books-shelf.jpg"],
   },
 
   // ---------- পোষা প্রাণী ----------
@@ -490,38 +489,63 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     price: 450,
     salePrice: 350,
     stock: 40,
-    images: ["petbowl.svg"],
+    images: ["photos/pet-bowl.jpg"],
   },
   {
-    slug: "pet-play-ball-with-rope",
+    slug: "warm-dog-hoodie",
     category: "pet-supplies",
-    name: "পোষা প্রাণীর খেলনা বল",
-    headline: "খেলায় খেলায় সুস্থ ও চঞ্চল",
-    shortDescription: "দড়িসহ নরম রাবারের খেলনা বল — কামড়ালেও দাঁতের ক্ষতি হয় না।",
+    name: "পোষা কুকুরের উষ্ণ হুডি",
+    headline: "শীতেও আরামে থাকুক আপনার প্রিয় পোষা প্রাণী",
+    shortDescription: "নরম ফ্লিস কাপড়ের হুডি — ছোট ও মাঝারি কুকুরের জন্য।",
     description:
-      "পোষা প্রাণীর একঘেয়েমি দূর করতে আর শরীরচর্চা নিশ্চিত করতে এই বলটি দারুণ। দড়ি ধরে টানাটানি বা ছুঁড়ে দিয়ে খেলা — দুইভাবেই খেলা যায়।\n\nনরম রাবার দাঁত ও মাড়ির জন্য নিরাপদ।",
-    benefits: ["নরম রাবার — দাঁতের জন্য নিরাপদ", "ছুঁড়ে ও টেনে দুইভাবে খেলা যায়", "একঘেয়েমি দূর করে", "সহজে ধোয়া যায়"],
-    specs: [["বলের ব্যাস", "৭ সেমি"], ["উপাদান", "প্রাকৃতিক রাবার, কটন দড়ি"], ["উপযোগী", "কুকুর ও বিড়াল"]],
-    price: 400,
-    salePrice: 290,
-    stock: 45,
-    images: ["petball.svg"],
+      "শীতের সকালে বা এসির ঘরে আপনার পোষা কুকুরকে রাখুন উষ্ণ ও আরামদায়ক। নরম ফ্লিস কাপড় ত্বকে আরাম দেয়।\n\nসহজে পরানো ও খোলা যায়, মেশিনে ধোয়া যায়।",
+    benefits: ["নরম ফ্লিস কাপড় — উষ্ণ ও আরামদায়ক", "সহজে পরানো ও খোলা যায়", "মেশিনে ধোয়া যায়", "উজ্জ্বল রং"],
+    specs: [["কাপড়", "ফ্লিস"], ["উপযোগী", "ছোট ও মাঝারি কুকুর"], ["সাইজ", "S, M, L"]],
+    price: 900,
+    salePrice: 690,
+    stock: 25,
+    images: ["photos/dog-hoodie.jpg"],
+    sizes: ["S", "M", "L"],
   },
 ];
 
-export const DEMO_HERO = {
-  tag: "নতুন কালেকশন ২০২৬",
-  title: "প্রতিদিনকে করুন আরও সুন্দর",
-  subtitle: "ইলেকট্রনিক্স, ফ্যাশন, ঘর সাজানো থেকে বিউটি — মানসম্মত পণ্য, সেরা দামে, সারা দেশে হোম ডেলিভারি।",
-  buttonText: "এখনই কিনুন",
-  link: "/shop",
-  image: "/demo/hero-banner.svg",
-  mobileImage: "/demo/hero-banner-mobile.svg",
-  bgColor: "#EFE9DD",
-};
+export const DEMO_HEROES = [
+  {
+    tag: "নতুন কালেকশন ২০২৬",
+    title: "প্রতিদিনকে করুন আরও সুন্দর",
+    subtitle: "ফ্যাশন, ইলেকট্রনিক্স, ঘর সাজানো থেকে বিউটি — মানসম্মত পণ্য, সেরা দামে, সারা দেশে হোম ডেলিভারি।",
+    buttonText: "এখনই কিনুন",
+    link: "/shop",
+    image: "/demo/photos/hero-rack.jpg",
+    mobileImage: "/demo/photos/hero-rack-mobile.jpg",
+    bgColor: "#EFE9DD",
+  },
+  {
+    tag: "ঘর সাজানোর অফার",
+    title: "আপনার ঘরে আনুন নতুন রূপ",
+    subtitle: "ল্যাম্প, কুশন, গাছ আর ঘর সাজানোর বাছাই করা পণ্যে বিশেষ ছাড়।",
+    buttonText: "ঘর সাজান",
+    link: "/category/home-living",
+    image: "/demo/photos/hero-sofa.jpg",
+    mobileImage: "/demo/photos/hero-sofa-mobile.jpg",
+    bgColor: "#EFE9DD",
+  },
+];
 
 export const DEMO_PROMOS = [
-  { tag: "নতুন এসেছে", title: "নতুন স্টাইল এসে গেছে", buttonText: "এখনই কিনুন", link: "/category/fashion", image: "/demo/promo-handbag.svg", bgColor: "#E4E9D6" },
-  { tag: "ঘর সাজান", title: "আপনার ঘরকে করুন আরও সুন্দর", buttonText: "এখনই কিনুন", link: "/category/home-living", image: "/demo/promo-lamp.svg", bgColor: "#F3E6D8" },
-  { tag: "টেক অফার", title: "আপনার লাইফস্টাইল আপগ্রেড করুন", buttonText: "এখনই কিনুন", link: "/category/electronics", image: "/demo/promo-watch.svg", bgColor: "#DCE8F2" },
+  { tag: "নতুন এসেছে", title: "নতুন স্টাইল এসে গেছে", buttonText: "এখনই কিনুন", link: "/category/fashion", image: "/demo/photos/promo-handbag.jpg", bgColor: "#E4E9D6" },
+  { tag: "ঘর সাজান", title: "আপনার ঘরকে করুন আরও সুন্দর", buttonText: "এখনই কিনুন", link: "/category/home-living", image: "/demo/photos/promo-room.jpg", bgColor: "#F3E6D8" },
+  { tag: "টেক অফার", title: "আপনার লাইফস্টাইল আপগ্রেড করুন", buttonText: "এখনই কিনুন", link: "/category/electronics", image: "/demo/photos/promo-headphones.jpg", bgColor: "#DCE8F2" },
 ];
+
+/** নমুনা ক্যাটাগরির ছবি (হোমপেজের গোল আইকনে দেখাবে) */
+export const DEMO_CATEGORY_IMAGES: Record<string, string> = {
+  electronics: "/demo/photos/headphones-black.jpg",
+  fashion: "/demo/photos/shirt-denim.jpg",
+  "home-living": "/demo/photos/room-chair.jpg",
+  beauty: "/demo/photos/serum.jpg",
+  sports: "/demo/photos/football.jpg",
+  "toys-kids": "/demo/photos/teddy.jpg",
+  books: "/demo/photos/books-shelf.jpg",
+  "pet-supplies": "/demo/photos/dog-hoodie.jpg",
+};

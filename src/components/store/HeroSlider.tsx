@@ -49,7 +49,7 @@ export function HeroSlider({ banners, s }: { banners: BannerT[]; s: SiteSettings
             fetchPriority={i === 0 ? "high" : "auto"}
           />
         )}
-        {hasImage && <div className="absolute inset-0 hidden bg-gradient-to-r from-[#F3EEE4]/95 via-[#F3EEE4]/40 to-transparent md:block" />}
+        {hasImage && <div className="absolute inset-0 hidden bg-gradient-to-r from-[#F3EEE4] from-15% via-[#F3EEE4]/80 via-45% to-transparent to-75% md:block" />}
 
         {!hasImage && (
           <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 md:block">
