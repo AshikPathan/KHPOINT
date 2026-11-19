@@ -29,3 +29,8 @@ export function refreshStore() {
   revalidateTag(STORE_TAG);
   revalidatePath("/", "layout");
 }
+
+/** শুধু ক্যাশ করা তথ্য নতুন করা (যেমন অর্ডারে স্টক বদলালে) — পেজগুলো পটভূমিতে নিজে থেকে আপডেট হয় */
+export function refreshStoreData() {
+  revalidateTag(STORE_TAG);
+}

@@ -3,6 +3,26 @@ import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
+// MongoDB Atlas অঞ্চল → সবচেয়ে কাছের Vercel অঞ্চল
+const VERCEL_FOR: Record<string, string> = {
+  AP_SOUTH_1: "bom1 (মুম্বাই)",
+  AP_SOUTHEAST_1: "sin1 (সিঙ্গাপুর)",
+  AP_NORTHEAST_1: "hnd1 (টোকিও)",
+  AP_NORTHEAST_2: "icn1 (সিউল)",
+  AP_SOUTHEAST_2: "syd1 (সিডনি)",
+  EU_CENTRAL_1: "fra1 (ফ্রাঙ্কফুর্ট)",
+  EU_WEST_1: "dub1 (ডাবলিন)",
+  EU_WEST_2: "lhr1 (লন্ডন)",
+  US_EAST_1: "iad1 (ওয়াশিংটন)",
+  US_EAST_2: "cle1 (ক্লিভল্যান্ড)",
+  US_WEST_2: "pdx1 (পোর্টল্যান্ড)",
+  ME_CENTRAL_1: "dxb1 (দুবাই)",
+  ASIA_SOUTH1: "bom1 (মুম্বাই)",
+  ASIA_SOUTHEAST1: "sin1 (সিঙ্গাপুর)",
+  CENTRAL_INDIA: "bom1 (মুম্বাই)",
+  SOUTHEAST_ASIA: "sin1 (সিঙ্গাপুর)",
+};
+
 // সেটআপ যাচাই: কোন সেটিং বসানো আছে আর ডাটাবেসে যুক্ত হচ্ছে কি না (গোপন মান দেখায় না)
 export async function GET() {
   const has = (k: string) => Boolean(process.env[k]?.trim());
@@ -17,6 +37,8 @@ export async function GET() {
   let database = "পরীক্ষা হয়নি";
   let connectMs: number | undefined;
   let pingMs: number | undefined;
+  let dbRegion = "";
+  let dbProvider = "";
   let hint = "";
   const uri = process.env.MONGODB_URI?.trim();
   if (uri) {
@@ -34,6 +56,10 @@ export async function GET() {
         const t1 = Date.now();
         await conn.db?.admin().ping();
         pingMs = Date.now() - t1;
+        // MongoDB Atlas প্রতিটা সার্ভারে অঞ্চলের ট্যাগ রাখে (যেমন AP_SOUTH_1)
+        const hello = (await conn.db?.admin().command({ hello: 1 }).catch(() => null)) as { tags?: { region?: string; provider?: string } } | null;
+        dbRegion = hello?.tags?.region ?? "";
+        dbProvider = hello?.tags?.provider ?? "";
         await conn.close();
         database = "যুক্ত হয়েছে ✅";
       } catch (e) {
@@ -52,6 +78,8 @@ export async function GET() {
       ? undefined
       : {
           "সার্ভার অঞ্চল (Vercel)": process.env.VERCEL_REGION || "লোকাল",
+          "ডাটাবেসের অঞ্চল (MongoDB)": dbRegion ? `${dbProvider} ${dbRegion}` : "জানা যায়নি",
+          "Vercel-এ যে অঞ্চল হওয়া উচিত": VERCEL_FOR[dbRegion] ?? "—",
           "ডাটাবেসে প্রথম সংযোগ (ms)": connectMs,
           "প্রতিটা প্রশ্নে সময় (ms)": pingMs,
           মন্তব্য: pingMs > 80 ? "ডাটাবেস অনেক দূরে — Vercel-এর অঞ্চল MongoDB-র অঞ্চলের কাছাকাছি করলে অ্যাডমিন অনেক দ্রুত হবে" : "ঠিক আছে ✅",

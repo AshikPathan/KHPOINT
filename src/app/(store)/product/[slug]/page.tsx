@@ -8,12 +8,14 @@ import { ProductTabs } from "@/components/store/ProductTabs";
 import { finalPrice, img } from "@/lib/format";
 import { siteUrl } from "@/lib/site";
 import { getSettings } from "@/lib/settings";
-import { getProductBySlug, getRelatedProducts } from "@/lib/queries";
+import { getAllProductSlugs, getProductBySlug, getRelatedProducts } from "@/lib/queries";
 
-// পণ্যের পেজ প্রথমবার খোলার পর তৈরি হয়ে জমা থাকে, তাই পরের বার সাথে সাথে খোলে
+// পণ্যের পেজ আগে থেকে তৈরি থাকে, তাই সাথে সাথে খোলে
 export const revalidate = 3600;
 export async function generateStaticParams() {
-  return [];
+  // সব পণ্যের পেজ ডিপ্লয়ের সময়ই তৈরি হয়; নতুন পণ্য প্রথমবার খোলার পর তৈরি হয়ে জমা থাকে
+  const slugs = await getAllProductSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 type P = Promise<{ slug: string }>;

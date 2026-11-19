@@ -83,3 +83,31 @@ export const getPageBySlug = cache(
     null
   )
 );
+
+/** তালিকার জন্য হালকা পণ্যের তথ্য (শুধু কার্ডে যা লাগে) — শপ ও ক্যাটাগরি পেজ আগে থেকে তৈরি রাখতে */
+export const getListingProducts = cached(
+  async (categoryId?: string): Promise<ProductT[]> => {
+    await dbConnect();
+    const filter: Record<string, unknown> = { isActive: true };
+    if (categoryId) filter.category = categoryId;
+    const list = await Product.find(filter)
+      .select({ name: 1, slug: 1, price: 1, salePrice: 1, images: { $slice: 1 }, stock: 1, sizes: 1, colors: 1, soldCount: 1, createdAt: 1, isActive: 1, isFeatured: 1 })
+      .sort({ createdAt: -1 })
+      .limit(600)
+      .lean();
+    return plain(list);
+  },
+  "listing",
+  []
+);
+
+/** সব পণ্যের slug — পণ্যের পেজ আগে থেকে তৈরি রাখতে */
+export const getAllProductSlugs = cached(
+  async (): Promise<string[]> => {
+    await dbConnect();
+    const list = await Product.find({ isActive: true }).select("slug").sort({ createdAt: -1 }).limit(1000).lean();
+    return list.map((p) => p.slug);
+  },
+  "product-slugs",
+  []
+);

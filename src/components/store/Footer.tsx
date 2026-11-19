@@ -3,7 +3,6 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { SocialIcon, SOCIAL_LABELS } from "@/components/SocialIcons";
 import type { SiteSettings } from "@/lib/settings-types";
-import { bn } from "@/lib/format";
 
 const COLUMNS = [
   {
@@ -117,7 +116,9 @@ export function Footer({ s }: { s: SiteSettings }) {
       </div>
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-5 text-xs text-white/70 sm:flex-row">
-          <p>© {bn(new Date().getFullYear()).replace(/,/g, "")} {s.siteName}। সর্বস্বত্ব সংরক্ষিত।</p>
+          <a href="https://adstargethive.com/" target="_blank" rel="noopener" className="hover:text-white hover:underline">
+            Copyright © 2026 - Ads Target Hive Agency
+          </a>
           <div className="flex gap-6">
             <Link href="/page/privacy-policy" className="hover:text-white">গোপনীয়তা নীতি</Link>
             <Link href="/page/terms" className="hover:text-white">শর্তাবলি</Link>

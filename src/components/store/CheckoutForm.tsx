@@ -14,7 +14,12 @@ export function CheckoutForm({ delivery, payment }: Props) {
   const router = useRouter();
   const { items, clear } = useCart();
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    // গ্রাহক ফর্ম পূরণ করার সময়েই সার্ভার চালু করে রাখা আর সফল পেজ আগে থেকে আনা — বাটনে চাপলে দ্রুত হয়
+    fetch("/api/orders", { cache: "no-store" }).catch(() => {});
+    router.prefetch("/order-success");
+  }, [router]);
 
   const methods = [
     payment.cod && { id: "cod", label: "ক্যাশ অন ডেলিভারি", info: "পণ্য হাতে পেয়ে টাকা দিন" },
@@ -30,6 +35,7 @@ export function CheckoutForm({ delivery, payment }: Props) {
   const [couponMsg, setCouponMsg] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
 
   const subtotal = cartTotal(items);
   const charge = delivery.freeShippingMin > 0 && subtotal >= delivery.freeShippingMin ? 0 : zone === "inside" ? delivery.insideDhaka : delivery.outsideDhaka;
@@ -50,6 +56,13 @@ export function CheckoutForm({ delivery, payment }: Props) {
   }, [mounted, items, subtotal]);
 
   if (!mounted) return <div className="container-x min-h-[40vh] py-8" />;
+  if (done)
+    return (
+      <div className="container-x flex min-h-[50vh] flex-col items-center justify-center gap-4" role="status">
+        <LoaderCircle className="h-12 w-12 animate-spin text-brand" />
+        <p className="text-lg font-semibold text-gray-800">আপনার অর্ডার নিশ্চিত হচ্ছে...</p>
+      </div>
+    );
   if (items.length === 0)
     return (
       <div className="container-x py-16 text-center">
@@ -99,14 +112,21 @@ export function CheckoutForm({ delivery, payment }: Props) {
         JSON.stringify({ orderNumber: j.orderNumber, total: j.total, items: items.map((i) => ({ id: i.productId, name: i.name, price: i.price, quantity: i.quantity })) })
       );
     } catch {}
+    setDone(true);
+    router.replace(`/order-success?order=${encodeURIComponent(j.orderNumber)}`);
     clear();
-    router.push(`/order-success/${j.orderNumber}`);
   }
 
   const current = methods.find((m) => m.id === method);
 
   return (
     <form onSubmit={submit} className="container-x grid gap-6 py-6 md:py-8 lg:grid-cols-[1fr_400px]">
+      {busy && (
+        <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-4 bg-white/85 backdrop-blur-sm" role="status" aria-live="polite">
+          <LoaderCircle className="h-12 w-12 animate-spin text-brand" />
+          <p className="text-lg font-semibold text-gray-800">আপনার অর্ডার নিশ্চিত হচ্ছে...</p>
+        </div>
+      )}
       <div className="space-y-5">
         <h1 className="font-serif text-2xl font-bold md:text-3xl">চেকআউট</h1>
         <section className="rounded-xl bg-white p-5 shadow-card">
