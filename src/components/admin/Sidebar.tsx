@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   ChartColumn, ClipboardList, ExternalLink, FileText, Globe, House, Layers, LayoutDashboard, LogOut, Menu, Package,
-  Settings, Ticket, UserCog, Users, X, KeyRound,
+  Settings, Ticket, UserCog, Users, X, KeyRound, Activity,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { img } from "@/lib/format";
@@ -20,6 +20,7 @@ const NAV = [
   { href: "/admin/pages", label: "পেজ", icon: FileText, perm: "pages" },
   { href: "/admin/reports", label: "রিপোর্ট", icon: ChartColumn, perm: "reports" },
   { href: "/admin/seo", label: "SEO", icon: Globe, perm: "seo" },
+  { href: "/admin/tracking", label: "ট্র্যাকিং", icon: Activity, perm: "seo" },
   { href: "/admin/settings", label: "সাইট সেটিং", icon: Settings, perm: "settings" },
   { href: "/admin/staff", label: "স্টাফ", icon: UserCog, perm: "staff" },
 ];

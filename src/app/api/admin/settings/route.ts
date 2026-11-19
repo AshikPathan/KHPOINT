@@ -11,7 +11,7 @@ import { removedImageIds } from "@/lib/crud";
 const HOMEPAGE_KEYS = ["topBar", "menu", "heroBadge", "heroDefault", "heroTrust", "sections", "newsletter", "features"];
 
 function permissionFor(key: string): Permission {
-  if (key === "seo") return "seo";
+  if (key === "seo" || key === "tracking") return "seo";
   if (HOMEPAGE_KEYS.includes(key)) return "homepage";
   return "settings";
 }

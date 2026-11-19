@@ -12,6 +12,8 @@ import { DEFAULT_SETTINGS } from "@/lib/settings-types";
 import { img } from "@/lib/format";
 import { siteUrl } from "@/lib/site";
 import { ToastProvider } from "@/components/Toast";
+import { Tracking } from "@/components/Tracking";
+import { publicTracking } from "@/lib/tracking-config";
 
 async function safeSettings() {
   try {
@@ -43,7 +45,7 @@ export const viewport: Viewport = { themeColor: "#133A2C", width: "device-width"
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const s = await safeSettings();
   const ga = s.seo.gaId?.trim();
-  const pixel = s.seo.fbPixelId?.trim();
+  const tracking = await publicTracking().catch(() => ({ pixelId: "", gtmId: "" }));
   return (
     <html lang="bn">
       <body>
@@ -56,11 +58,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </Script>
           </>
         )}
-        {pixel && /^\d+$/.test(pixel) && (
-          <Script id="fb-pixel" strategy="afterInteractive">
-            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixel}');fbq('track','PageView');`}
-          </Script>
-        )}
+        <Tracking pixelId={tracking.pixelId} gtmId={tracking.gtmId} />
       </body>
     </html>
   );
