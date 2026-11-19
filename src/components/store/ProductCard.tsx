@@ -5,6 +5,7 @@ import type { ProductT } from "@/lib/types";
 import { bn, discountPercent, finalPrice, img, taka } from "@/lib/format";
 import { useCart } from "@/lib/cart";
 import { useToast } from "@/components/Toast";
+import { track } from "@/lib/track";
 
 export function ProductCard({ p }: { p: ProductT }) {
   const add = useCart((s) => s.add);
@@ -65,6 +66,7 @@ export function ProductCard({ p }: { p: ProductT }) {
               disabled={out}
               onClick={() => {
                 add({ productId: p._id, slug: p.slug, name: p.name, image: p.images[0]?.url ?? "", price, stock: p.stock });
+                track("AddToCart", { value: price, items: [{ id: p._id, name: p.name, price, quantity: 1 }] });
                 toast("কার্টে যোগ হয়েছে");
               }}
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand text-white hover:bg-brand-light disabled:bg-gray-300"

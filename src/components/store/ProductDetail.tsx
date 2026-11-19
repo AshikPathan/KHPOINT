@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { track } from "@/lib/track";
 import { useRouter } from "next/navigation";
 import { CircleCheck, Heart, ImageOff, Minus, Plus, ShoppingCart, Truck, RotateCcw, ShieldCheck } from "lucide-react";
 import type { ProductT } from "@/lib/types";
@@ -22,11 +23,16 @@ export function ProductDetail({ p }: { p: ProductT }) {
   const off = discountPercent(p.price, p.salePrice);
   const out = p.stock <= 0;
 
+  useEffect(() => {
+    track("ViewContent", { value: price, items: [{ id: p._id, name: p.name, price, quantity: 1 }] });
+  }, [p._id, p.name, price]);
+
   function addToCart(): boolean {
     if (p.sizes.length && !size) return setError("সাইজ বেছে নিন"), false;
     if (p.colors.length && !color) return setError("রং বেছে নিন"), false;
     setError("");
     add({ productId: p._id, slug: p.slug, name: p.name, image: p.images[0]?.url ?? "", price, stock: p.stock, size, color }, qty);
+    track("AddToCart", { value: price * qty, items: [{ id: p._id, name: p.name, price, quantity: qty }] });
     return true;
   }
 

@@ -10,6 +10,9 @@ import { couponDiscount, deliveryCharge } from "@/lib/pricing";
 import { finalPrice } from "@/lib/format";
 import { restoreStock } from "@/lib/stock";
 import { refreshStore } from "@/lib/cache";
+import { after } from "next/server";
+import { sendCapiEvents, userFromRequest } from "@/lib/meta-capi";
+import { metaCustomData } from "@/lib/track-shared";
 
 // গ্রাহকের অর্ডার — দাম সবসময় সার্ভারে ডাটাবেস থেকে হিসাব হয়
 export const POST = handler(async (req: Request) => {
@@ -95,5 +98,16 @@ export const POST = handler(async (req: Request) => {
 
   // স্টক বদলেছে, তাই দোকানের পেজ নতুন করা
   refreshStore();
+
+  // Meta Conversions API — সার্ভার থেকে Purchase (ব্রাউজারের Pixel-এর সাথে একই event_id)
+  const user = { ...userFromRequest(req), phone: d.phone, name: d.name, city: d.city, externalId: d.phone };
+  const customData = metaCustomData({
+    value: order.total ?? 0,
+    orderId: order.orderNumber,
+    items: items.map((i) => ({ id: String(i.product), name: i.name, price: i.price, quantity: i.quantity })),
+  });
+  after(() =>
+    sendCapiEvents([{ eventName: "Purchase", eventId: `purchase_${order.orderNumber}`, eventSourceUrl: req.headers.get("referer") ?? undefined, user, customData }])
+  );
   return ok({ orderNumber: order.orderNumber, total: order.total }, 201);
 });

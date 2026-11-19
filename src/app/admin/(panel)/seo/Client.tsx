@@ -19,11 +19,11 @@ const sections: Section[] = [
     ],
   },
   {
-    title: "Google ও ট্র্যাকিং",
+    title: "Google",
+    description: "Meta Pixel, Conversions API ও Google Tag Manager বাম মেনুর \"ট্র্যাকিং\" অংশে",
     fields: [
       { key: "seo.googleVerification", label: "Google Search Console যাচাই কোড", full: true, hint: "Search Console → HTML tag থেকে শুধু content=\"...\" এর ভেতরের লেখাটুকু" },
       { key: "seo.gaId", label: "Google Analytics আইডি", placeholder: "G-XXXXXXXXXX" },
-      { key: "seo.fbPixelId", label: "Facebook Pixel আইডি", placeholder: "শুধু সংখ্যা" },
     ],
   },
 ];

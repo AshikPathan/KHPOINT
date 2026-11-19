@@ -36,6 +36,15 @@ export type SiteSettings = {
   };
   courier: { steadfastEnabled: boolean };
   lowStockLimit: number;
+  /** ট্র্যাকিং — এখানে শুধু প্রকাশ্য আইডি; Conversions API টোকেন আলাদা গোপনে রাখা হয় */
+  tracking: {
+    metaPixelEnabled: boolean;
+    metaPixelId: string;
+    capiEnabled: boolean;
+    testEventCode: string;
+    gtmEnabled: boolean;
+    gtmId: string;
+  };
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -101,6 +110,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   },
   courier: { steadfastEnabled: false },
   lowStockLimit: 5,
+  tracking: { metaPixelEnabled: true, metaPixelId: "", capiEnabled: true, testEventCode: "", gtmEnabled: true, gtmId: "" },
 };
 
 /** ডিফল্ট মানের সাথে সংরক্ষিত মান মেলানো (নতুন ফিল্ড যোগ হলেও কিছু ভাঙবে না) */

@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/track";
 import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
 import type { SiteSettings } from "@/lib/settings-types";
@@ -39,6 +40,14 @@ export function CheckoutForm({ delivery, payment }: Props) {
   useEffect(() => {
     setApplied(null);
   }, [subtotal]);
+
+  // চেকআউট শুরু — একবারই পাঠানো হয়
+  const started = useRef(false);
+  useEffect(() => {
+    if (!mounted || started.current || items.length === 0) return;
+    started.current = true;
+    track("InitiateCheckout", { value: subtotal, items: items.map((i) => ({ id: i.productId, name: i.name, price: i.price, quantity: i.quantity })) });
+  }, [mounted, items, subtotal]);
 
   if (!mounted) return <div className="container-x min-h-[40vh] py-8" />;
   if (items.length === 0)
@@ -83,6 +92,13 @@ export function CheckoutForm({ delivery, payment }: Props) {
       setError(j.error || "অর্ডার করা যায়নি, আবার চেষ্টা করুন");
       return;
     }
+    // সফল পেজে Purchase ইভেন্টের জন্য তথ্য রাখা
+    try {
+      sessionStorage.setItem(
+        "kh_purchase",
+        JSON.stringify({ orderNumber: j.orderNumber, total: j.total, items: items.map((i) => ({ id: i.productId, name: i.name, price: i.price, quantity: i.quantity })) })
+      );
+    } catch {}
     clear();
     router.push(`/order-success/${j.orderNumber}`);
   }
