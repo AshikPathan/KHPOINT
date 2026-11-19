@@ -1,3 +1,12 @@
+/* বাংলা সংখ্যার জন্য (০-৯) আলাদা ফন্ট, যাতে ১ পরিষ্কার বোঝা যায় — বাকি লেখার ফন্ট আগের মতোই */
+@font-face {
+  font-family: "KH Digits";
+  src: url("/fonts/kh-digits.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+09E6-09EF;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

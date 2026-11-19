@@ -16,8 +16,8 @@ export default {
         sale: { DEFAULT: "#C8453F", soft: "#FCE3DF" },
       },
       fontFamily: {
-        sans: ['"Hind Siliguri"', "system-ui", "sans-serif"],
-        serif: ['"Noto Serif Bengali"', "Georgia", "serif"],
+        sans: ['"KH Digits"', '"Hind Siliguri"', "system-ui", "sans-serif"],
+        serif: ['"KH Digits"', '"Noto Serif Bengali"', "Georgia", "serif"],
       },
       boxShadow: {
         card: "0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06)",
