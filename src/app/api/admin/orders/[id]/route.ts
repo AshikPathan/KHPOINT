@@ -6,6 +6,7 @@ import { body, fail, handler, isObjectId, ok } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
 import { restoreStock, takeStock } from "@/lib/stock";
 import { ORDER_STATUSES, VOID_STATUSES } from "@/lib/format";
+import { deleteOrders } from "@/lib/order-delete";
 
 const money = z.coerce.number().min(0).max(10_000_000);
 
@@ -78,3 +79,13 @@ export const PATCH = handler(async (req: Request, ctx: Ctx) => {
   return ok(order);
 });
 
+
+export const DELETE = handler(async (_req: Request, ctx: Ctx) => {
+  await requireApiAdmin("orders");
+  const { id } = await ctx.params;
+  if (!isObjectId(id)) return fail("অর্ডার পাওয়া যায়নি", 404);
+  await dbConnect();
+  if ((await deleteOrders([id])) === 0) return fail("অর্ডার পাওয়া যায়নি", 404);
+  revalidatePath("/admin", "layout");
+  return ok({ ok: true });
+});

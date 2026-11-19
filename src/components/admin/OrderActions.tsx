@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Pencil, Truck } from "lucide-react";
+import { Pencil, Trash, Truck } from "lucide-react";
 import { api } from "./api";
 import { Field, Modal, Spinner } from "./ui";
 import { useToast } from "@/components/Toast";
@@ -130,6 +130,30 @@ export function OrderActions(p: Props) {
         <textarea className="input" rows={3} placeholder="শুধু অ্যাডমিনরা দেখবে" value={adminNote} onChange={(e) => setAdminNote(e.target.value)} />
         <button className="btn-outline mt-2 w-full" disabled={busy !== null || adminNote === p.adminNote} onClick={() => run("note", () => patch({ adminNote }))}>
           {busy === "note" && <Spinner />} নোট সেভ করুন
+        </button>
+      </section>
+
+      <section className="card border-red-200 p-5">
+        <h2 className="mb-1 font-semibold text-red-700">অর্ডার ডিলিট</h2>
+        <p className="mb-3 text-xs text-gray-500">ভুল বা পরীক্ষামূলক অর্ডার স্থায়ীভাবে মুছে ফেলুন। বাতিল না হওয়া অর্ডারের স্টক ফেরত যোগ হবে।</p>
+        <button
+          className="btn w-full border border-red-300 bg-white text-red-600 hover:bg-red-50"
+          disabled={busy !== null}
+          onClick={async () => {
+            if (!confirm("এই অর্ডারটি স্থায়ীভাবে ডিলিট করবেন? এটি আর ফেরত আনা যাবে না।")) return;
+            setBusy("delete");
+            try {
+              await api(`/api/admin/orders/${p.id}`, "DELETE");
+              toast("অর্ডার ডিলিট হয়েছে");
+              router.push("/admin/orders");
+              router.refresh();
+            } catch (e) {
+              toast((e as Error).message, true);
+              setBusy(null);
+            }
+          }}
+        >
+          {busy === "delete" ? <Spinner /> : <Trash className="h-4 w-4" />} অর্ডার ডিলিট করুন
         </button>
       </section>
 

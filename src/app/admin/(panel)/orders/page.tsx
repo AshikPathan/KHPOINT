@@ -2,10 +2,8 @@ import Link from "next/link";
 import type { FilterQuery } from "mongoose";
 import { requirePageAdmin } from "@/lib/auth";
 import { Order } from "@/models/Order";
-import { bn, bnDate, ORDER_STATUS, PAYMENT_METHOD, taka } from "@/lib/format";
-import { PaymentBadge } from "@/components/admin/OrderStatus";
-import { OrderQuickStatus } from "@/components/admin/OrderQuickStatus";
-import { Pencil } from "lucide-react";
+import { bn, ORDER_STATUS } from "@/lib/format";
+import { OrdersTable } from "@/components/admin/OrdersTable";
 import { PageHeader, Empty } from "@/components/admin/ui";
 
 const PER = 30;
@@ -66,38 +64,19 @@ export default async function OrdersPage({ searchParams }: { searchParams: SP })
       {orders.length === 0 ? (
         <Empty text="কোনো অর্ডার পাওয়া যায়নি" />
       ) : (
-        <div className="card overflow-x-auto">
-          <table className="w-full min-w-[1040px] text-sm">
-            <thead className="bg-gray-50 text-left text-xs font-semibold text-gray-500">
-              <tr>
-                <th className="px-4 py-3">অর্ডার</th><th className="px-4 py-3">গ্রাহক</th><th className="px-4 py-3">ঠিকানা</th><th className="px-4 py-3">তারিখ</th>
-                <th className="px-4 py-3">মোট</th><th className="px-4 py-3">পেমেন্ট</th><th className="px-4 py-3">অবস্থা</th><th className="px-4 py-3 text-right">এডিট</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {orders.map((o) => (
-                <tr key={String(o._id)} className="hover:bg-gray-50">
-                  <td className="px-4 py-3">
-                    <Link href={`/admin/orders/${o._id}`} className="font-semibold text-brand hover:underline">#{o.orderNumber}</Link>
-                    <p className="text-xs text-gray-500">{bn(o.items.length)}টি পণ্য</p>
-                  </td>
-                  <td className="px-4 py-3">{o.customer?.name}<a href={`tel:${o.customer?.phone}`} className="block text-xs text-brand">{o.customer?.phone}</a></td>
-                  <td className="max-w-[260px] px-4 py-3">
-                    <p className="font-semibold text-gray-900">{o.customer?.address}</p>
-                    <p className="line-clamp-2 text-xs text-gray-600">থানা/শহর: {o.customer?.city || <span className="text-red-600">নেই</span>}</p>
-                  </td>
-                  <td className="px-4 py-3 text-gray-600">{bnDate(o.createdAt, true)}</td>
-                  <td className="px-4 py-3 font-semibold">{taka(o.total)}</td>
-                  <td className="px-4 py-3"><p className="mb-1 text-xs text-gray-600">{PAYMENT_METHOD[o.paymentMethod]}</p><PaymentBadge status={o.paymentStatus} /></td>
-                  <td className="px-4 py-3"><OrderQuickStatus id={String(o._id)} status={o.status} /></td>
-                  <td className="px-4 py-3 text-right">
-                    <Link href={`/admin/orders/${o._id}`} className="btn-outline px-3 py-1.5 text-xs"><Pencil className="h-3.5 w-3.5" /> খুলুন</Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <OrdersTable
+          orders={orders.map((o) => ({
+            _id: String(o._id),
+            orderNumber: o.orderNumber,
+            itemCount: o.items.length,
+            customer: { name: o.customer?.name ?? "", phone: o.customer?.phone ?? "", address: o.customer?.address ?? "", city: o.customer?.city ?? "" },
+            createdAt: new Date(o.createdAt).toISOString(),
+            total: o.total ?? 0,
+            paymentMethod: o.paymentMethod,
+            paymentStatus: o.paymentStatus,
+            status: o.status,
+          }))}
+        />
       )}
       {pages > 1 && (
         <div className="mt-4 flex flex-wrap gap-2">
