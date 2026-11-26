@@ -12,7 +12,11 @@
 @tailwind utilities;
 
 @layer base {
-  html { -webkit-tap-highlight-color: transparent; }
+  html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  /* ফোনে লেখার ঘরে চাপ দিলে iPhone যেন পেজ বড় (zoom) না করে — ১৬px-এর কম হলে করে */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+  }
   body { @apply bg-cream text-gray-800 font-sans antialiased; }
 }
 

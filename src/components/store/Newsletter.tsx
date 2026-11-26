@@ -39,10 +39,10 @@ export function Newsletter({ title, subtitle }: { title: string; subtitle: strin
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="আপনার ইমেইল ঠিকানা লিখুন"
-                className="min-w-0 flex-1 rounded-full bg-transparent px-4 text-sm text-gray-800 outline-none"
+                className="min-w-0 flex-1 rounded-full bg-transparent px-3 text-sm text-gray-800 outline-none sm:px-4"
                 aria-label="ইমেইল"
               />
-              <button disabled={busy} className="rounded-full bg-brand-lime px-6 py-2.5 text-sm font-semibold text-brand hover:bg-white disabled:opacity-60">
+              <button disabled={busy} className="shrink-0 rounded-full bg-brand-lime px-4 py-2.5 text-sm font-semibold text-brand hover:bg-white disabled:opacity-60 sm:px-6">
                 সাবস্ক্রাইব
               </button>
             </form>
