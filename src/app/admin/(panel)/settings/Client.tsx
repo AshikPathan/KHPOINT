@@ -7,7 +7,8 @@ const sections: Section[] = [
     fields: [
       { key: "siteName", label: "দোকানের নাম", required: true },
       { key: "tagline", label: "ছোট লাইন (লোগোর নিচে)" },
-      { key: "logo", label: "লোগো", type: "image", aspect: "aspect-[3/1]", hint: "না দিলে KH POINT-এর ডিফল্ট লোগো দেখাবে। স্বচ্ছ ব্যাকগ্রাউন্ডের PNG ভালো।" },
+      { key: "logo", label: "লোগো", type: "image", aspect: "aspect-[3/1]", hint: "হেডার ও ইনভয়েসে দেখায়। না দিলে KH POINT-এর ডিফল্ট লোগো। স্বচ্ছ ব্যাকগ্রাউন্ডের PNG ভালো (প্রায় ৬০০×২০০)।" },
+      { key: "footerLogo", label: "ফুটারের লোগো (ঐচ্ছিক)", type: "image", aspect: "aspect-[3/1]", hint: "না দিলে ওপরের লোগোটাই সাদা করে ফুটারে দেখানো হয়। আলাদা হালকা রঙের লোগো দিতে চাইলে এখানে দিন — যেমন আছে তেমন দেখাবে।" },
       { key: "footerText", label: "ফুটারের ছোট বিবরণ", type: "textarea", rows: 2 },
     ],
   },
@@ -60,5 +61,5 @@ const sections: Section[] = [
 ];
 
 export function SettingsClient({ initial }: { initial: Record<string, unknown> }) {
-  return <SettingsForm initial={initial} sections={sections} keys={["siteName", "tagline", "logo", "footerText", "phone", "email", "address", "social", "delivery", "payment", "lowStockLimit"]} />;
+  return <SettingsForm initial={initial} sections={sections} keys={["siteName", "tagline", "logo", "footerLogo", "footerText", "phone", "email", "address", "social", "delivery", "payment", "lowStockLimit"]} />;
 }
