@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ZodError, type ZodType } from "zod";
 import { HttpError } from "./auth";
+import { EmailError } from "./email";
 
 export function ok<T>(data: T, status = 200) {
   return NextResponse.json(data, { status });
@@ -17,6 +18,7 @@ export function handler<A extends unknown[]>(fn: (...args: A) => Promise<Respons
       return await fn(...args);
     } catch (e) {
       if (e instanceof HttpError) return fail(e.message, e.status);
+      if (e instanceof EmailError) return fail(e.message, 502);
       if (e instanceof ZodError) return fail(e.issues[0]?.message ?? "তথ্য সঠিক নয়", 422);
       const err = e as { code?: number; keyValue?: Record<string, unknown> };
       if (err?.code === 11000) {
