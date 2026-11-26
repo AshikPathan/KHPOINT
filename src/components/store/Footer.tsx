@@ -45,7 +45,12 @@ export function Footer({ s }: { s: SiteSettings }) {
     <footer className="bg-brand text-white">
       <div className="container-x grid grid-cols-2 gap-8 py-12 md:grid-cols-[1.3fr_1fr_1fr_1fr_1.2fr] md:gap-0 md:divide-x md:divide-white/10">
         <div className="col-span-2 md:col-span-1 md:pr-8">
-          <Logo logoUrl={s.logo?.url} name={s.siteName} tagline={s.tagline} light />
+          {/* আলাদা ফুটার লোগো থাকলে সেটা যেমন আছে, না থাকলে মূল লোগো সাদা করে */}
+          {s.footerLogo?.url ? (
+            <Logo logoUrl={s.footerLogo.url} name={s.siteName} light whiten={false} size="lg" />
+          ) : (
+            <Logo logoUrl={s.logo?.url} name={s.siteName} tagline={s.tagline} light size="lg" />
+          )}
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">{s.footerText}</p>
           {socials.length > 0 && (
             <div className="mt-5 flex gap-2.5">

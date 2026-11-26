@@ -27,7 +27,7 @@ export const PATCH = handler(async (req: Request) => {
   const patch = Object.fromEntries(keys.map((k) => [k, data[k]])) as Partial<SiteSettings>;
   const saved = await saveSettings(patch);
   await deleteImages(
-    removedImageIds([before.logo, before.favicon, before.seo.ogImage], [saved.logo, saved.favicon, saved.seo.ogImage])
+    removedImageIds([before.logo, before.footerLogo, before.favicon, before.seo.ogImage], [saved.logo, saved.footerLogo, saved.favicon, saved.seo.ogImage])
   );
   refreshStore();
   return ok(saved);

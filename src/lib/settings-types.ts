@@ -5,6 +5,7 @@ export type SiteSettings = {
   tagline: string;
   description: string;
   logo: ImageRef;
+  footerLogo: ImageRef;
   favicon: ImageRef;
   phone: string;
   email: string;
@@ -52,6 +53,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   tagline: "বিশ্বস্ত অনলাইন শপ",
   description: "প্রতিটি ক্যাটাগরির মানসম্মত পণ্য, আপনার প্রতিদিনের প্রয়োজনে। KH POINT — বিশ্বস্ত অনলাইন শপ।",
   logo: {},
+  footerLogo: {},
   favicon: {},
   phone: "",
   email: "",

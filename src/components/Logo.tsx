@@ -6,13 +6,24 @@ export function Logo({
   name = "KH POINT",
   tagline,
   light = false,
+  whiten,
+  size = "md",
 }: {
   logoUrl?: string;
   name?: string;
   tagline?: string;
+  /** গাঢ় ব্যাকগ্রাউন্ডের জন্য (ফুটার, অ্যাডমিনের মেনু) */
   light?: boolean;
+  /** আপলোড করা লোগো সাদা করে দেখানো — না দিলে light হলে নিজে থেকে সাদা */
+  whiten?: boolean;
+  size?: "md" | "lg";
 }) {
-  if (logoUrl) return <img src={img(logoUrl, 400)} alt={name} className="h-11 w-auto max-w-[180px] object-contain" />;
+  if (logoUrl) {
+    const white = whiten ?? light;
+    const box = size === "lg" ? "h-14 max-w-[230px]" : "h-11 max-w-[180px]";
+    // গাঢ় সবুজের ওপর রঙিন লোগো হারিয়ে যায়, তাই সাদা করা হয় (মূল ছবি বদলায় না)
+    return <img src={img(logoUrl, 500)} alt={name} className={`${box} w-auto object-contain ${white ? "brightness-0 invert" : ""}`} />;
+  }
   const color = light ? "#FFFFFF" : "#133A2C";
   return (
     <span className="flex items-center gap-2.5">
