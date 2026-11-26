@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { ChevronRight, Heart, Menu, Search, ShoppingCart, User, X } from "lucide-react";
+import { ChevronRight, Flame, Heart, House, LayoutGrid, Menu, Percent, Search, ShoppingBag, ShoppingCart, Sparkles, Truck, User, X, type LucideIcon } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Icon } from "@/lib/icons";
 import { cartCount, useCart } from "@/lib/cart";
@@ -61,6 +61,81 @@ function Badge({ n }: { n: number }) {
   );
 }
 
+/**
+ * মেনুর কোন লিংক এখন চালু — পেজ আর লিংকের প্যারামিটার (যেমন ?sort=offer) দুটোই মিলিয়ে।
+ * শপ, অফার, নতুন পণ্য, সেরা বিক্রি একই /shop পেজ, তাই শুধু পেজ মেলালে সবগুলো একসাথে চালু দেখাত।
+ */
+function menuActive(href: string, pathname: string, params: URLSearchParams | null) {
+  const [path, query = ""] = href.split("?");
+  if (path === "/") return pathname === "/";
+  if (pathname !== path && !pathname.startsWith(path + "/")) return false;
+  const want = new URLSearchParams(query);
+  const sort = params?.get("sort") ?? "";
+  if ([...want.keys()].length === 0) return !sort;
+  for (const [k, v] of want) if ((params?.get(k) ?? "") !== v) return false;
+  return true;
+}
+
+/** মেনুর লিংকের সাথে মানানসই আইকন (অ্যাডমিন থেকে মেনু বদলালেও লিংক দেখে বেছে নেয়) */
+function menuIcon(href: string): LucideIcon | null {
+  if (href === "/") return House;
+  if (href.includes("sort=offer")) return Percent;
+  if (href.includes("sort=new")) return Sparkles;
+  if (href.includes("sort=popular")) return Flame;
+  if (href.startsWith("/track-order")) return Truck;
+  if (href.startsWith("/categor")) return LayoutGrid;
+  if (href.startsWith("/shop")) return ShoppingBag;
+  return null;
+}
+
+function MenuLinks({ menu, params, variant }: { menu: Props["menu"]; params: URLSearchParams | null; variant: "bar" | "drawer" }) {
+  const pathname = usePathname();
+  return (
+    <>
+      {menu.map((m) => {
+        const active = menuActive(m.href, pathname, params);
+        const I = menuIcon(m.href);
+        return variant === "bar" ? (
+          <Link
+            key={m.href + m.label}
+            href={m.href}
+            aria-current={active ? "page" : undefined}
+            className={`flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-[15px] font-medium transition-colors ${
+              active ? "bg-brand text-white shadow-sm" : "text-gray-700 hover:bg-brand-soft hover:text-brand"
+            }`}
+          >
+            {I && <I className={`h-4 w-4 ${active ? "text-brand-lime" : "text-brand/70"}`} strokeWidth={1.8} />}
+            {m.label}
+          </Link>
+        ) : (
+          <Link
+            key={m.href + m.label}
+            href={m.href}
+            aria-current={active ? "page" : undefined}
+            className={`flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium ${active ? "bg-brand text-white" : "hover:bg-brand-soft"}`}
+          >
+            {I && <I className={`h-4 w-4 ${active ? "text-brand-lime" : "text-brand"}`} strokeWidth={1.8} />}
+            {m.label}
+          </Link>
+        );
+      })}
+    </>
+  );
+}
+
+function MenuWithParams(props: { menu: Props["menu"]; variant: "bar" | "drawer" }) {
+  const params = useSearchParams();
+  return <MenuLinks {...props} params={params} />;
+}
+
+function Menu2(props: { menu: Props["menu"]; variant: "bar" | "drawer" }) {
+  return (
+    <Suspense fallback={<MenuLinks {...props} params={null} />}>
+      <MenuWithParams {...props} />
+    </Suspense>
+  );
+}
+
 export function Header({ siteName, tagline, logoUrl, menu, categories }: Props) {
   const pathname = usePathname();
   const mounted = useMounted();
@@ -83,7 +158,6 @@ export function Header({ siteName, tagline, logoUrl, menu, categories }: Props) 
     return () => document.removeEventListener("mousedown", close);
   }, []);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href.split("?")[0]) && href !== "/");
 
   return (
     <header className="bg-cream">
@@ -125,7 +199,7 @@ export function Header({ siteName, tagline, logoUrl, menu, categories }: Props) 
         </Suspense>
       </div>
 
-      <div className="container-x hidden items-center gap-8 pb-4 md:flex">
+      <div className="container-x hidden items-center gap-4 pb-4 md:flex">
         <div className="relative" ref={catRef}>
           <button
             onClick={() => setCatOpen((v) => !v)}
@@ -153,18 +227,11 @@ export function Header({ siteName, tagline, logoUrl, menu, categories }: Props) 
             </div>
           )}
         </div>
-        <nav className="flex flex-wrap items-center gap-x-9 gap-y-2">
-          {menu.map((m) => (
-            <Link
-              key={m.href + m.label}
-              href={m.href}
-              className={`relative py-2 text-[15px] font-medium hover:text-brand ${
-                isActive(m.href) ? "text-gray-900 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded after:bg-brand" : "text-gray-700"
-              }`}
-            >
-              {m.label}
-            </Link>
-          ))}
+        <nav
+          aria-label="প্রধান মেনু"
+          className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto rounded-xl bg-white p-1 shadow-card ring-1 ring-gray-100"
+        >
+          <Menu2 menu={menu} variant="bar" />
         </nav>
       </div>
 
@@ -179,11 +246,7 @@ export function Header({ siteName, tagline, logoUrl, menu, categories }: Props) 
               </button>
             </div>
             <div className="space-y-1">
-              {menu.map((m) => (
-                <Link key={m.href + m.label} href={m.href} className="block rounded-lg px-3 py-2.5 font-medium hover:bg-brand-soft">
-                  {m.label}
-                </Link>
-              ))}
+              <Menu2 menu={menu} variant="drawer" />
             </div>
             <p className="mb-2 mt-6 px-3 text-xs font-semibold text-gray-500">ক্যাটাগরি</p>
             {categories.map((c) => (

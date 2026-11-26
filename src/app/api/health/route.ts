@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 import { NextResponse } from "next/server";
+import { cloudinaryCheck } from "@/lib/cloudinary";
+import { emailCheck } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
 
@@ -26,12 +28,13 @@ const VERCEL_FOR: Record<string, string> = {
 // সেটআপ যাচাই: কোন সেটিং বসানো আছে আর ডাটাবেসে যুক্ত হচ্ছে কি না (গোপন মান দেখায় না)
 export async function GET() {
   const has = (k: string) => Boolean(process.env[k]?.trim());
+  const [cloud, mail] = await Promise.all([cloudinaryCheck(), emailCheck()]);
   const env = {
     MONGODB_URI: has("MONGODB_URI") ? "আছে" : "নেই ❌",
     JWT_SECRET: !has("JWT_SECRET") ? "নেই ❌" : (process.env.JWT_SECRET!.length < 32 ? "আছে, কিন্তু ৩২ অক্ষরের কম ❌" : "আছে"),
     SETUP_KEY: has("SETUP_KEY") ? "আছে" : "নেই ❌",
-    CLOUDINARY: ["CLOUDINARY_CLOUD_NAME", "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET"].every(has) ? "আছে" : "অসম্পূর্ণ ❌",
-    EMAIL_SMTP: ["SMTP_HOST", "SMTP_USER", "SMTP_PASS"].every(has) ? "আছে" : "নেই (ইমেইল যাবে না)",
+    CLOUDINARY: cloud.ok ? "আছে, চাবি সঠিক ✅" : `সমস্যা ❌ — ${cloud.message}`,
+    EMAIL_SMTP: mail.message,
   };
 
   let database = "পরীক্ষা হয়নি";

@@ -42,12 +42,12 @@ export default async function HomePage() {
         <section className="container-x mt-8">
           <div className="rounded-2xl bg-white p-4 shadow-card md:p-6">
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="flex items-center gap-2 font-serif text-lg sm:text-xl font-bold text-gray-900 md:text-2xl">
+              <h2 className="flex items-center gap-2 font-serif text-base font-bold text-gray-900 min-[360px]:text-lg sm:text-xl md:text-2xl">
                 {s.sections.topPicksTitle}
                 <Sparkles className="h-5 w-5 fill-amber-300 text-amber-400" />
               </h2>
               <Link href="/shop?sort=offer" className="flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-gray-800 hover:text-brand">
-                সব অফার দেখুন <ArrowRight className="h-4 w-4" />
+                সব <span className="max-[359px]:hidden">অফার </span>দেখুন <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <ProductCarousel products={featured} />
