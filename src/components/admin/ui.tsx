@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { ImagePlus, LoaderCircle, X, ArrowUp, ArrowDown, Plus, Trash } from "lucide-react";
-import { uploadImage, type Uploaded } from "./api";
+import { UPLOAD_RULES, uploadImage, type Uploaded } from "./api";
 import { useToast } from "@/components/Toast";
 import { ICONS } from "@/lib/icons";
 import { img } from "@/lib/format";
@@ -88,6 +88,7 @@ export function ImageUpload({ value, onChange, label = "ছবি", hint, aspect
           </button>
         )}
       </div>
+      <p className="mt-1 text-[11px] text-gray-400">{UPLOAD_RULES.text}</p>
       <input
         ref={ref}
         type="file"
@@ -167,7 +168,7 @@ export function MultiImageUpload({ value, onChange, max = 8 }: { value: { url: s
           setBusy(false);
         }}
       />
-      <p className="mt-2 text-xs text-gray-500">প্রথম ছবিটি প্রধান ছবি হিসেবে দেখাবে। সর্বোচ্চ {max}টি ছবি।</p>
+      <p className="mt-2 text-xs text-gray-500">প্রথম ছবিটি প্রধান ছবি হিসেবে দেখাবে। সর্বোচ্চ {max}টি ছবি। {UPLOAD_RULES.text}</p>
     </div>
   );
 }

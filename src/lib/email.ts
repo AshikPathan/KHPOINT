@@ -30,3 +30,18 @@ export function emailLayout(title: string, body: string) {
   <div style="background:#0F3D2E;color:#fff;padding:16px 20px;font-weight:bold;font-size:18px">KH POINT</div>
   <div style="padding:20px;color:#1f2937;line-height:1.6"><h2 style="margin-top:0">${title}</h2>${body}</div></div>`;
 }
+
+/** SMTP সংযোগ পরীক্ষা (health পেজের জন্য) — কোনো ইমেইল পাঠায় না */
+export async function emailCheck(): Promise<{ ok: boolean; message: string }> {
+  const t = transport();
+  if (!t) return { ok: false, message: "ইমেইল সেটআপ নেই — পাসওয়ার্ড রিসেট ও ইমেইল পরিবর্তনের কোড যাবে না" };
+  try {
+    await Promise.race([t.verify(), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 8000))]);
+    return { ok: true, message: "আছে, লগইন সফল ✅" };
+  } catch (e) {
+    const msg = String((e as Error)?.message ?? e);
+    if (/535|auth|credentials|Username and Password/i.test(msg)) return { ok: false, message: "সমস্যা ❌ — SMTP_USER বা SMTP_PASS ভুল (Gmail হলে সাধারণ পাসওয়ার্ড না, ১৬ অক্ষরের App Password দিন)" };
+    if (/timeout|ECONN|ENOTFOUND/i.test(msg)) return { ok: false, message: "সমস্যা ❌ — SMTP_HOST বা SMTP_PORT ভুল (Gmail: smtp.gmail.com, 465)" };
+    return { ok: false, message: `সমস্যা ❌ — ${msg.slice(0, 150)}` };
+  }
+}
