@@ -71,7 +71,7 @@ export default async function ProductPage({ params }: { params: P }) {
         )}
         <span className="text-gray-800">{p.name}</span>
       </nav>
-      <ProductDetail p={p} />
+      <ProductDetail p={p} phone={s.phone} whatsapp={s.social.whatsapp} />
       <ProductTabs description={p.description} benefits={p.benefits ?? []} specs={p.specs ?? []} />
       {related.length > 0 && (
         <section className="mt-8">

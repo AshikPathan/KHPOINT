@@ -2,13 +2,36 @@
 import { useEffect, useState } from "react";
 import { track } from "@/lib/track";
 import { useRouter } from "next/navigation";
-import { CircleCheck, Heart, ImageOff, Minus, Plus, ShoppingCart, Truck, RotateCcw, ShieldCheck } from "lucide-react";
+import { CircleCheck, Heart, ImageOff, Minus, Phone, Plus, ShoppingCart, Truck, RotateCcw, ShieldCheck, Zap } from "lucide-react";
+import { SocialIcon } from "@/components/SocialIcons";
 import type { ProductT } from "@/lib/types";
 import { bn, discountPercent, finalPrice, img, taka } from "@/lib/format";
 import { useCart } from "@/lib/cart";
 import { useToast } from "@/components/Toast";
 
-export function ProductDetail({ p }: { p: ProductT }) {
+const ICON = "h-4 w-4 shrink-0 min-[380px]:h-5 min-[380px]:w-5";
+
+/** খুব ছোট ফোনে (৩৮০px-এর কম) ছোট লেখা, যাতে বাটনে এক লাইনে আঁটে */
+function L({ long, short }: { long: string; short: string }) {
+  return (
+    <>
+      <span className="max-[379px]:hidden">{long}</span>
+      <span className="min-[380px]:hidden">{short}</span>
+    </>
+  );
+}
+
+/** বাংলাদেশি নম্বর WhatsApp লিংকের জন্য: 8801XXXXXXXXX */
+function waNumber(v?: string) {
+  const d = (v ?? "").replace(/\D/g, "");
+  if (!d) return "";
+  if (d.startsWith("880")) return d;
+  if (d.startsWith("0")) return "88" + d;
+  if (d.startsWith("1") && d.length === 10) return "880" + d;
+  return d;
+}
+
+export function ProductDetail({ p, phone, whatsapp }: { p: ProductT; phone?: string; whatsapp?: string }) {
   const router = useRouter();
   const toast = useToast();
   const add = useCart((s) => s.add);
@@ -22,6 +45,27 @@ export function ProductDetail({ p }: { p: ProductT }) {
   const price = finalPrice(p);
   const off = discountPercent(p.price, p.salePrice);
   const out = p.stock <= 0;
+
+  // সাইটের ঠিকানা (মেসেজে পণ্যের লিংক দিতে) — ব্রাউজারে লোড হওয়ার পর জানা যায়
+  const [origin, setOrigin] = useState("");
+  useEffect(() => setOrigin(window.location.origin), []);
+  // হোয়াটসঅ্যাপ ও কলের নম্বর (সাইট সেটিং থেকে) — না থাকলে বাটন দেখায় না
+  const wa = waNumber(whatsapp) || waNumber(phone);
+  const callNumber = (phone ?? "").replace(/[^\d+]/g, "");
+  const waText = [
+    "আসসালামু আলাইকুম, আমি এই পণ্যটি অর্ডার করতে চাই:",
+    `পণ্য: ${p.name}`,
+    `দাম: ${taka(price)}`,
+    `পরিমাণ: ${bn(qty)}`,
+    size && `সাইজ: ${size}`,
+    color && `রং: ${color}`,
+    origin && `লিংক: ${origin}/product/${p.slug}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const waLink = wa ? `https://wa.me/${wa}?text=${encodeURIComponent(waText)}` : "";
+  // হোয়াটসঅ্যাপ/কলে চাপ দিলে Meta-তে "Contact" ইভেন্ট (GTM-এ generate_lead)
+  const contact = () => track("Contact", { value: price * qty, items: [{ id: p._id, name: p.name, price, quantity: qty }] });
 
   useEffect(() => {
     track("ViewContent", { value: price, items: [{ id: p._id, name: p.name, price, quantity: 1 }] });
@@ -134,27 +178,52 @@ export function ProductDetail({ p }: { p: ProductT }) {
               <Plus className="h-4 w-4" />
             </button>
           </div>
+          <button
+            onClick={() => toggleWish(p._id)}
+            className={`ml-auto flex h-11 w-11 items-center justify-center rounded-lg border transition ${wished ? "border-sale/40 bg-sale-soft" : "border-gray-300 bg-white hover:border-brand"}`}
+            aria-label={wished ? "উইশলিস্ট থেকে সরান" : "উইশলিস্টে রাখুন"}
+            title={wished ? "উইশলিস্ট থেকে সরান" : "উইশলিস্টে রাখুন"}
+          >
+            <Heart className={`h-5 w-5 ${wished ? "fill-sale text-sale" : "text-gray-600"}`} />
+          </button>
         </div>
         {error && <p className="mt-3 text-sm font-medium text-red-600">{error}</p>}
 
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3">
           <button
             disabled={out}
             onClick={() => addToCart() && toast("কার্টে যোগ হয়েছে")}
-            className="btn-outline h-12 flex-1 border-brand text-brand"
+            className="btn h-12 border-2 border-brand bg-white gap-1.5 whitespace-nowrap px-2 text-[13px] text-brand hover:bg-brand-soft min-[380px]:text-sm"
           >
-            <ShoppingCart className="h-5 w-5" /> কার্টে যোগ করুন
-          </button>
-          <button disabled={out} onClick={() => addToCart() && router.push("/checkout")} className="btn-primary h-12 flex-1">
-            এখনই কিনুন
+            <ShoppingCart className={ICON} /> <L long="কার্টে যোগ করুন" short="কার্টে যোগ" />
           </button>
           <button
-            onClick={() => toggleWish(p._id)}
-            className="btn-outline h-12 w-12 px-0"
-            aria-label="উইশলিস্ট"
+            disabled={out}
+            onClick={() => addToCart() && router.push("/checkout")}
+            className="btn h-12 bg-brand gap-1.5 whitespace-nowrap px-2 text-[13px] text-white shadow-sm hover:bg-brand-light min-[380px]:text-sm"
           >
-            <Heart className={`h-5 w-5 ${wished ? "fill-sale text-sale" : ""}`} />
+            <Zap className={`${ICON} text-brand-lime`} /> এখনই কিনুন
           </button>
+          {wa && (
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener"
+              onClick={contact}
+              className={`btn h-12 bg-[#1F8F55] gap-1.5 whitespace-nowrap px-2 text-[13px] text-white shadow-sm hover:bg-[#187546] min-[380px]:text-sm ${callNumber ? "" : "col-span-2"}`}
+            >
+              <SocialIcon name="whatsapp" className={ICON} /> <L long="হোয়াটসঅ্যাপে অর্ডার" short="হোয়াটসঅ্যাপ" />
+            </a>
+          )}
+          {callNumber && (
+            <a
+              href={`tel:${callNumber}`}
+              onClick={contact}
+              className={`btn h-12 border-2 border-brand-lime bg-brand-lime gap-1.5 whitespace-nowrap px-2 text-[13px] text-brand hover:border-brand/30 min-[380px]:text-sm ${wa ? "" : "col-span-2"}`}
+            >
+              <Phone className={ICON} /> <L long="কল করে অর্ডার" short="কল করুন" />
+            </a>
+          )}
         </div>
 
         <div className="mt-6 grid gap-3 rounded-xl bg-cream p-4 text-sm text-gray-700 sm:grid-cols-3">

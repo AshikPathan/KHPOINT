@@ -4,7 +4,7 @@ import { sendCapiEvents, userFromRequest } from "@/lib/meta-capi";
 import { metaCustomData } from "@/lib/track-shared";
 
 const schema = z.object({
-  name: z.enum(["PageView", "ViewContent", "AddToCart", "InitiateCheckout"]),
+  name: z.enum(["PageView", "ViewContent", "AddToCart", "InitiateCheckout", "Contact"]),
   eventId: z.string().min(6).max(80),
   url: z.string().max(1000).optional(),
   payload: z
