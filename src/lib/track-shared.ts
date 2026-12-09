@@ -3,7 +3,7 @@
 export type TrackItem = { id: string; name: string; price: number; quantity: number };
 export type TrackPayload = { value?: number; items?: TrackItem[]; orderId?: string };
 
-export const META_EVENTS = ["PageView", "ViewContent", "AddToCart", "InitiateCheckout", "Purchase"] as const;
+export const META_EVENTS = ["PageView", "ViewContent", "AddToCart", "InitiateCheckout", "Purchase", "Contact"] as const;
 export type MetaEventName = (typeof META_EVENTS)[number];
 
 /** GTM / GA4-এর নাম */
@@ -13,6 +13,7 @@ export const GA_EVENT: Record<MetaEventName, string> = {
   AddToCart: "add_to_cart",
   InitiateCheckout: "begin_checkout",
   Purchase: "purchase",
+  Contact: "generate_lead",
 };
 
 /** Meta-র custom_data */

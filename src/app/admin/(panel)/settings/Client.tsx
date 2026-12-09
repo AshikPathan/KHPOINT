@@ -15,7 +15,7 @@ const sections: Section[] = [
   {
     title: "যোগাযোগ",
     fields: [
-      { key: "phone", label: "ফোন নম্বর" },
+      { key: "phone", label: "ফোন নম্বর", hint: "পণ্যের পেজের \"কল করে অর্ডার\" বাটন এই নম্বরে কল করে" },
       { key: "email", label: "ইমেইল", type: "email" },
       { key: "address", label: "ঠিকানা", full: true },
     ],
@@ -28,7 +28,7 @@ const sections: Section[] = [
       { key: "social.instagram", label: "ইনস্টাগ্রাম লিংক" },
       { key: "social.youtube", label: "ইউটিউব লিংক" },
       { key: "social.tiktok", label: "টিকটক লিংক" },
-      { key: "social.whatsapp", label: "হোয়াটসঅ্যাপ নম্বর", placeholder: "8801XXXXXXXXX" },
+      { key: "social.whatsapp", label: "হোয়াটসঅ্যাপ নম্বর", placeholder: "8801XXXXXXXXX", hint: "পণ্যের পেজের \"হোয়াটসঅ্যাপে অর্ডার\" বাটন এই নম্বরে পণ্যের নাম, দাম ও লিংকসহ মেসেজ খোলে। খালি থাকলে ফোন নম্বর ব্যবহার হয়।" },
     ],
   },
   {

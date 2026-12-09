@@ -160,6 +160,7 @@ export function TrackingClient({ initial, hasToken, envToken }: { initial: T; ha
                 ["AddToCart", "add_to_cart", "কার্টে যোগ করলে"],
                 ["InitiateCheckout", "begin_checkout", "চেকআউট পেজে গেলে"],
                 ["Purchase", "purchase", "অর্ডার সফল হলে (দাম ও পণ্যসহ)"],
+                ["Contact", "generate_lead", "পণ্যের পেজে হোয়াটসঅ্যাপ বা কল বাটনে চাপলে"],
               ].map(([m, g, w]) => (
                 <tr key={m}><td className="py-2 font-mono text-xs">{m}</td><td className="py-2 font-mono text-xs">{g}</td><td className="py-2">{w}</td></tr>
               ))}
